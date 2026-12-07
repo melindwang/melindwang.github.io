@@ -6,7 +6,7 @@ body_class: home
 
 <div class="home-row">
 
-<img class="strip" src="/assets/images/profile.jpg" width="800" height="800" alt="Photo of Melinda Wang">
+<img class="strip" src="/assets/images/profile-bw.jpg" width="800" height="800" alt="Black-and-white photo of Melinda Wang">
 
 <div class="intro">
 
