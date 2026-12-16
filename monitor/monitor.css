@@ -64,11 +64,6 @@
   --surface: #fff;
   --gray: #828282;
   --s1-wash: rgba(0, 0, 0, 0.06);
-  --zone: rgba(190, 30, 38, 0.09);
-  --lv0: #e1e1e1;
-  --lv1: #999;
-  --lv2: #eb7777;
-  --lv3: #b50e19;
   --c2: #666;
   --c3: #999;
   --body: Newsreader, Georgia, serif;
@@ -908,7 +903,7 @@ footer span {
     font-size: 18px;
   }
 }
-/* The weekly publisher supplies methods.css. Share its chart colors with the site. */
+/* Inherit the original orange risk scale and zone from methods.css. */
 :root,
 :root[data-theme],
 :root:not([data-theme]) {
@@ -919,7 +914,6 @@ footer span {
   --ink-2: var(--muted);
   --s1: var(--ink);
   --crit: var(--decline);
-  --zone-edge: var(--decline);
   --c1: var(--ink);
   accent-color: var(--ink);
 }
@@ -936,11 +930,6 @@ footer span {
   --surface: #141414;
   --gray: #888;
   --s1-wash: rgba(255, 255, 255, 0.08);
-  --zone: rgba(255, 90, 90, 0.13);
-  --lv0: #393939;
-  --lv1: #818181;
-  --lv2: #d97474;
-  --lv3: #ff333d;
   --c2: #aaa;
   --c3: #707070;
 }
@@ -958,11 +947,6 @@ footer span {
     --surface: #141414;
     --gray: #888;
     --s1-wash: rgba(255, 255, 255, 0.08);
-    --zone: rgba(255, 90, 90, 0.13);
-    --lv0: #393939;
-    --lv1: #818181;
-    --lv2: #d97474;
-    --lv3: #ff333d;
     --c2: #aaa;
     --c3: #707070;
   }
