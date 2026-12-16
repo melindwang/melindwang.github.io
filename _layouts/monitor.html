@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | escape }} · Financial Transition Monitor</title>
+  <meta name="description" content="Melinda Wang’s weekly look at who finances AI, who bears the losses and what can happen if they reach banks.">
+  <link rel="icon" href="/favicon.ico">
+  {% include theme-init.html %}
+  {% if page.section == 'week' %}
+  <script>
+    // Keep bookmarks and citations to the former single-page monitor working.
+    const legacy = {zone:'methods.html#zone',absorb:'methods.html#absorb',model:'stress-test.html',
+      event:'methods.html#event',record:'methods.html#record',about:'methods.html#about',note:'note.html'};
+    const target = legacy[location.hash.slice(1)];
+    if (typeof target === 'string') location.replace(target);
+  </script>
+  {% endif %}
+  {% if page.section == 'methods' %}
+  <link rel="stylesheet" href="methods.css">
+  {% endif %}
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.__math && window.__math()"></script>
+  {% endif %}
+  <link rel="stylesheet" href="monitor.css">
+</head>
+<body class="{{ page.section }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <div class="mast">
+      <a class="name" href="/">Melinda Wang</a>
+      <a class="title" href="./">Financial Transition Monitor</a>
+      <div class="date">{{ page.edition }}
+        <button type="button" id="theme" aria-label="Switch between light and dark mode" title="Light or dark mode"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <div class="navwrap">
+      <nav aria-label="Monitor">
+        <a href="./"{% if page.section == 'week' %} aria-current="page"{% endif %}>This week</a>
+        <a href="data-center.html"{% if page.section == 'financing' %} aria-current="page"{% endif %}>The data center</a>
+        <a href="stress-test.html"{% if page.section == 'experiment' %} aria-current="page"{% endif %}>Stress test</a>
+        <a href="methods.html"{% if page.section == 'methods' %} aria-current="page"{% endif %}>Methods &amp; data</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer>
+    <div class="wrap">
+      <span>Melinda Wang · Updated weekly · Not investment advice</span>
+      <a href="/papers/">Papers</a><a href="https://melindwang.substack.com/">Writing</a>
+      <a href="methods.html#record">Weekly record</a><a href="note.html">Technical note</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('theme').onclick = () => {
+      const root = document.documentElement;
+      const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.dataset.theme = current === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    };
+  </script>
+</body>
+</html>

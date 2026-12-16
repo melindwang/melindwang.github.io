@@ -1,0 +1,65 @@
+---
+layout: monitor
+section: financing
+title: Who pays for a data center?
+---
+
+<div class="wrap">
+  <div class="storyhead">
+    <div class="kicker">Financing AI &nbsp; / &nbsp; A hypothetical example</div>
+    <h1>Who pays for a $1 billion data center?</h1>
+    <p class="lede">
+      I put up $400 million and borrow the other $600 million from a bank. An AI company rents the entire
+      building from me. I use the rent to pay interest on the loan.
+    </p>
+  </div>
+  <section class="study">
+    <div>
+      <h2>What happens if…</h2>
+      <p class="ui">Choose a question to see who loses money.</p>
+      {% include monitor/questions.html %}
+      <details>
+        <summary>Where do the numbers come from?</summary>
+        <p>
+          I made them up to keep the arithmetic simple. The tenant pays $60 million a year. I pay 6%
+          annual interest on $600 million and repay the principal at maturity. I’ve left out taxes and
+          operating costs.
+        </p>
+        <p>
+          In practice, a project may have several owners and lenders.
+          <a href="https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/"
+            >Meta’s agreement with Blue Owl</a
+          >
+          is one example.
+        </p>
+      </details>
+    </div>
+    <div id="result" aria-live="polite">
+      <noscript
+        >These scenarios need JavaScript.
+        <a href="methods.html#absorb">Read the financing table</a>.</noscript
+      >
+    </div>
+  </section>
+  <section class="more" style="border: 0">
+    <div>
+      <h2>Who else lends the money?</h2>
+      <p>
+        Suppose a private credit fund lends me the $600 million. It raises half from investors and
+        borrows the other half from a bank. If it collects $500 million when I sell, it can still pay
+        back the bank. The fund’s investors lose $100 million.
+      </p>
+      <a class="next" href="methods.html#absorb">See the financing table</a>
+    </div>
+    <div>
+      <h2>What reaches the banks?</h2>
+      <p>
+        I don’t yet know how much banks stand to lose on AI projects. In the model I start by assuming a
+        loss and ask what happens afterward.
+      </p>
+      <a class="next" href="stress-test.html">Try the model</a>
+    </div>
+  </section>
+</div>
+<template id="art">{% include monitor/campus.html %}</template>
+<script src="data-center.js"></script>

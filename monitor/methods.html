@@ -1,0 +1,584 @@
+---
+layout: "monitor"
+section: "methods"
+title: "Methods and data"
+edition: "December 14, 2026"
+---
+<div class="wrap references">
+{% include monitor/methods.html %}
+{% raw %}<div class="week" id="week" aria-labelledby="wk">
+    <div class="week-head ui"><b id="wk">Week of December 14, 2026</b><span>Published weekly. Next update Monday, December 21.</span></div>
+    <div class="danger">
+      <div class="dleft">
+        <div class="what">U.S. debt and price conditions</div>
+        <div class="level" id="level">Moderate</div>
+        <div class="scale" id="scale" role="img" aria-label="Rating scale from Low to Very high. This week: Moderate."></div>
+        <p class="scale-note">This rating compares U.S. debt and asset prices with patterns seen before past crises. It uses economy-wide data; the section below looks specifically at AI financing. The rating doesn’t give us a probability of a crisis.</p>
+      </div>
+      <div class="dright">
+        <div class="what">What sets the rating this week</div>
+          <ul class="why">
+            <li><b>Stock prices have risen sharply.</b> They are up 43% after inflation over three years, a larger increase than in 85% of three-year periods since 1955.</li>
+          </ul>
+          <div class="what watch">Also worth watching</div>
+          <p class="watch-note">I follow these measures to understand where losses might fall and how they could spread. They aren’t inputs to the rating.</p>
+          <ul class="why">
+            <li><b>AI firms are taking on more commitments.</b> Future lease payments reported by 9 firms total $306 billion, up 51% in a year. These payments aren’t included in the debt figures.</li>
+
+            <li><b>Private credit fund shares trade below their asset values.</b> Shares of four listed private-credit funds trade at an average 20.6% discount to reported net asset value, using the values the funds reported for September 30, 2026.</li>
+          </ul>
+          <p class="whynot"><b>Why Moderate:</b> stock prices cross their threshold, but measured business and household debt have fallen by 4.2 and 4.9 percentage points of GDP over three years. Home prices are roughly flat after inflation.</p>
+      </div>
+    </div>
+    <div class="history">
+      <div class="what">Conditions each quarter since 1985</div>
+      <svg class="chart" id="strip" role="img" aria-label="Conditions rating each quarter since 1985"></svg>
+      <p class="caption">Low means no threshold has been crossed. Moderate means at least one has, but neither sector exceeds both its debt and price thresholds. High means one sector exceeds both; Very high means both sectors do. The rating reached High or Very high before the savings-and-loan crisis, the dot-com crash, and the 2008 crisis. It also did so in 2015–16 and 2020–21 without a subsequent crisis, and the dot-com crash did not become a banking crisis.</p>
+    </div>
+  </div>
+
+  <!-- ============ DANGER ZONE ============ -->
+  <section class="block" id="zone">
+    <div class="read">
+      <h2>What can debt and asset prices tell us?</h2>
+      <p class="intro">A rise in prices becomes more concerning when borrowing rises alongside it. Greenwood and coauthors studied 42 countries from 1950 to 2016. When business debt grew faster than in four-fifths of past periods and stock prices rose faster than in two-thirds, a financial crisis followed within three years 45% of the time. Here I use the same percentile rules, calculated from U.S. history through each date. The shaded area marks where both thresholds are crossed.</p>
+    </div>
+    <div class="panel">
+      <div class="ctrlrow">
+        <div class="seg" role="group" aria-label="Which debt">
+          <button type="button" id="v-bus" aria-pressed="true">Business debt and stocks</button>
+          <button type="button" id="v-hh" aria-pressed="false">Household debt and home prices</button>
+        </div>
+        <label class="chk" id="ai-wrap"><input type="checkbox" id="ai"> What if we counted AI commitments as debt?</label>
+      </div>
+      <svg class="chart" id="zchart" viewBox="0 0 1040 470" role="img" aria-label="Danger-zone chart"></svg>
+      <div class="legend" aria-hidden="true">
+        <span class="k"><span class="sw" style="background:var(--zone);outline:1px solid var(--zone-edge)"></span>Danger zone</span>
+        <span class="k"><span class="ln" style="background:var(--s1)"></span>Last three years</span>
+        <span class="k"><span class="ln" style="background:var(--rule-strong)"></span>Earlier history, since 1985</span>
+      </div>
+      <div class="timerow">
+        <button type="button" class="plain" id="play">Replay from 1985</button>
+        <input type="range" id="tslider" min="0" max="163" value="164" aria-label="Date">
+        <output id="tout">Latest</output>
+      </div>
+      <p class="caption" id="zcap"></p>
+      <p class="caption" id="aicap" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ WHO ABSORBS LOSSES ============ -->
+  <section class="block" id="absorb">
+    <div class="read">
+      <h2>Who would absorb an AI loss?</h2>
+      <p class="intro">An investment can lose value without causing a financial crisis. What matters is who holds it, how much they borrowed to buy it, and what they do when its value falls. The dot-com crash and the housing crisis are useful comparisons because losses passed through the financial system differently. I want to understand those differences before assuming that an AI correction would follow either path.</p>
+      <p class="intro">The table follows the main ways AI investment is financed. For each, I ask who would take the loss, what could force them to sell assets or stop lending, and how that might affect banks and dealers. Many of the available measures cover whole markets, so they give us context without isolating AI exposure.</p>
+    </div>
+    <table class="lossmap">
+      <thead><tr><th>How the money is raised</th><th>Who holds it</th><th>Could they be forced to sell or stop lending?</th><th>How losses could reach banks and dealers</th><th>Latest evidence I’m following</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stocks of AI companies</th><td data-label="Who holds it">Households, mutual funds and pension funds.</td><td data-label="Could they be forced to sell or stop lending?">Investors who own shares outright can absorb price losses without repaying a lender. Borrowing on margin and fund withdrawals can create pressure to sell.</td><td data-label="How losses could reach banks and dealers">Mostly indirect, through lower spending and losses on margin loans.</td><td data-label="Latest evidence I’m following"><ul><li>The broad stock index is up 43% after inflation over three years, through December 2026; it is not an AI-only measure.</li><li>Margin debt was $1.48 trillion in September 2026, up 27% in a year after inflation.</li></ul><p class="lm-src">Sources: <a href="https://www.federalreserve.gov/releases/z1/">Federal Reserve, Financial Accounts of the United States (Z.1)</a>; <a href="https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics">FINRA margin statistics</a>.</p></td></tr>
+        <tr><th scope="row">Bonds issued by AI companies</th><td data-label="Who holds it">Insurers, pension funds, bond funds and foreign investors.</td><td data-label="Could they be forced to sell or stop lending?">An insurer may be able to hold a bond to maturity, but downgrades and capital requirements can create pressure to sell. Bond funds may also face investor withdrawals.</td><td data-label="How losses could reach banks and dealers">Banks can be exposed through direct holdings and dealer inventories. The aggregate holdings below do not isolate AI bonds.</td><td data-label="Latest evidence I’m following"><ul><li>Spreads on investment-grade bonds were 0.99 percentage points on December 11, 2026, against 0.78 a year earlier.</li><li>Of $17.6 trillion of corporate and foreign bonds at the end of September 2026, the rest of the world held 29%, mutual funds and ETFs 24%, life insurers 22%, pension funds 8% and property-casualty insurers 5%. Banks held 6% and dealers 0.5%. The total includes foreign bonds and private asset-backed bonds.</li><li>Life insurers had raised $279 billion through notes backed by funding agreements at the end of September 2026. These notes have to be repaid or refinanced when they mature.</li><li>On December 2, 2026, primary dealers were long $7.3 billion of corporate bonds on net (what they held less what they had sold short), compared with a net long position of $4.3 billion a year earlier.</li><li>Examples documented in filings or company releases: CoreWeave sold $2.0 billion of 9.25% notes due 2030 to institutional investors in a private offering (May 2025).</li></ul><p class="lm-src">Sources: <a href="https://www.federalreserve.gov/releases/z1/">Federal Reserve, Financial Accounts of the United States (Z.1)</a>; <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM">ICE BofA US Corporate Index option-adjusted spread, via FRED</a>; <a href="https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics">Federal Reserve Bank of New York, primary dealer statistics</a>; <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000019/coreweave-pressreleasepric.htm">CoreWeave, pricing of senior notes, SEC Form 8-K, May 2025</a>.</p></td></tr>
+        <tr><th scope="row">Private credit: loans from investment funds</th><td data-label="Who holds it">Funds that lend directly to companies, including business development companies, as well as insurers.</td><td data-label="Could they be forced to sell or stop lending?">Many funds lock up investors’ money for years. Some let investors withdraw a little each quarter, and many borrow from banks.</td><td data-label="How losses could reach banks and dealers">Through banks’ loans to these funds, such as credit lines and loans backed by the funds’ holdings.</td><td data-label="Latest evidence I’m following"><ul><li>Shares of four listed private-credit funds traded at an average 20.6% discount to reported net asset value on December 14, 2026, using the asset values they reported for September 30, 2026.</li><li>Banks’ loans to nonbank lenders totaled $2.1 trillion on December 2, 2026. Part of the rise since 2025 comes from banks moving existing loans into this category, so it overstates new lending.</li><li>On September 30, 2026, the four listed private credit funds had borrowed $1.14 for each dollar of their own capital (from $1.08 to $1.21 across funds), according to their filings.</li><li>In banks’ Call Reports for September 30, 2026, their loans to nonbank lenders in U.S. offices totaled $1.60 trillion, 11% of all their loans. The 10 largest lenders held 71% of the total.</li><li class="todo">Not yet measured: banks’ loans to nonbank lenders by type of borrower, such as private credit and private equity funds (FFIEC bulk Call Report files, quarterly).</li><li>I haven’t yet added individual financing deals in this category.</li></ul><p class="lm-src">Sources: <a href="https://www.federalreserve.gov/releases/h8/h8notes.htm">Federal Reserve, Assets and Liabilities of Commercial Banks (H.8), and its notes on reclassified loans</a>; <a href="https://www.federalreserve.gov/publications/2026-may-financial-stability-report-funding-risks.htm">Federal Reserve, Financial Stability Report, May 2026, funding risks</a>; <a href="https://www.sec.gov/edgar/search/">SEC EDGAR filings of ARCC, BXSL, FSK and OBDC</a>; <a href="https://api.fdic.gov/banks/docs/">Call Reports via the FDIC BankFind Suite API</a>.</p></td></tr>
+        <tr><th scope="row">Joint ventures and bonds that fund data centers</th><td data-label="Who holds it">Insurers and asset managers, often through private bond sales.</td><td data-label="Could they be forced to sell or stop lending?">It depends on how the holders fund themselves.</td><td data-label="How losses could reach banks and dealers">Through lending to the holders and any exposure banks retain when arranging financing.</td><td data-label="Latest evidence I’m following"><ul><li>Examples documented in filings or company releases: Meta and funds managed by Blue Owl Capital formed a joint venture for the Hyperion data center, with about $27 billion in development costs, financed partly with bonds sold privately to PIMCO and other bond investors (October 2025).</li></ul><p class="lm-src">Sources: <a href="https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/">Meta, Meta announces joint venture with funds managed by Blue Owl Capital to develop Hyperion data center, October 2025</a>.</p></td></tr>
+        <tr><th scope="row">Bank loans to AI firms and data-center builders</th><td data-label="Who holds it">Banks, often sharing large loans with other lenders.</td><td data-label="Could they be forced to sell or stop lending?">Banks take these losses directly against their capital.</td><td data-label="How losses could reach banks and dealers">Direct.</td><td data-label="Latest evidence I’m following"><ul><li>In the Fed’s October 2026 survey of loan officers, a net 2% of banks tightened standards on business loans to large and mid-size firms.</li><li>In banks’ Call Reports for September 30, 2026, their business loans totaled $2.68 trillion and their construction and land development loans $468 billion. The reports don’t show which of these loans go to AI firms or data centers.</li><li>I haven’t yet added individual financing deals in this category.</li></ul><p class="lm-src">Sources: <a href="https://www.federalreserve.gov/data/sloos.htm">Federal Reserve, Senior Loan Officer Opinion Survey on Bank Lending Practices</a>; <a href="https://api.fdic.gov/banks/docs/">Call Reports via the FDIC BankFind Suite API</a>.</p></td></tr>
+        <tr><th scope="row">Leases: rent AI firms have promised for data centers</th><td data-label="Who holds it">The owners of the data centers and their lenders.</td><td data-label="Could they be forced to sell or stop lending?">If tenants pull back, owners lose rent and may struggle to repay their own loans.</td><td data-label="How losses could reach banks and dealers">Through loans to data-center owners, from banks and through bonds backed by the leases.</td><td data-label="Latest evidence I’m following"><ul><li>Future lease payments reported by 9 AI firms totaled $306 billion in filings for periods through October 25, 2026, up 51% in a year.</li><li>Data-center lease commitments at five hyperscalers were about $1.1 trillion on June 30, 2026, as compiled in Brace for Impact.</li></ul><p class="lm-src">Sources: <a href="https://www.sec.gov/edgar/search/">SEC EDGAR filings of nine AI firms (XBRL lease disclosures)</a>; Scherer and Jenkins (2026), Brace for Impact, an advocacy report’s compilation of company filings.</p></td></tr>
+      </tbody>
+    </table>
+    <div class="read">
+      <p class="intro">A fund that locks up its investors’ money for years has more time to absorb losses than a lender that needs to refinance next month. Insurers and funds differ on this point. Some annuities can be surrendered, some insurers issue notes that mature, and some funds allow limited withdrawals or borrow from banks. Guarantees affect who is protected, but I also need to know how quickly funding can leave and what would have to be sold to repay it.</p>
+      <p class="caption">This is where I still have the most work to do. The table identifies possible connections, but I can’t yet use it to estimate how much of an AI investment loss would reach bank capital.</p>
+    </div>
+  </section>
+
+  <!-- ============ MODEL ============ -->
+  <section class="block" id="model">
+    <div class="read">
+      <h2>More stress tests</h2>
+      <p class="intro">I built this model by combining my own mathematical work on dynamic bifurcation theory and coupled economic systems with established models in economics, particularly Brunnermeier and Sannikov’s (2011) model of financial intermediaries. I wanted to understand when one parameter could change the dynamics of an entire system.</p>
+      <p class="intro">The model connects banks’ decisions with how markets learn about risk. Banks respond to what they believe, but their decisions also change the prices they observe. That feedback can allow an initial loss to develop into a persistent crisis. The stress tests below start by assuming that losses from AI have reached institutional banks.</p>
+    </div>
+    <a class="next" href="stress-test.html">Start with the $7 and $8 example</a>
+
+    <div class="panel labpanel">
+      <div class="controls">
+        <div class="grp">
+          <div class="gt">Choose a stress test</div>
+          <div class="presets" role="group" aria-label="Choose a stress test">
+            <button type="button" id="p-dc" aria-pressed="true">A 6% loss over a year<small>Assume banks and dealers lose 6% of their capital over 12 months. This tests the model’s response to a smaller, slower loss.</small></button>
+            <button type="button" id="p-mort" aria-pressed="false">A 15% loss over six months<small>Assume banks and dealers lose 15% of their capital over six months. This tests a larger loss recognized more quickly.</small></button>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="sl"><div class="row"><label for="s-loss">Losses at banks and dealers</label><output id="o-loss"></output></div><div class="help" id="h-loss">Share of their capital lost directly</div><input type="range" id="s-loss" min="0" max="30" step="0.5" aria-describedby="h-loss"></div>
+          <div class="sl"><div class="row"><label for="s-rec">Time over which losses are recognized</label><output id="o-rec"></output></div><div class="help" id="h-rec">How quickly the assumed loss enters bank capital</div><input type="range" id="s-rec" min="1" max="24" step="1" aria-describedby="h-rec"></div>
+          <div class="sl"><div class="row"><label for="s-calm">Years of calm before the bust</label><output id="o-calm"></output></div><div class="help" id="h-calm">After a long calm, markets come to see assets as less risky</div><input type="range" id="s-calm" min="0" max="15" step="1" aria-describedby="h-calm"></div>
+        </div>
+        <div class="grp">
+          <div class="gt">How fast markets change their view of risk</div>
+          <div class="seg" role="group" aria-label="Learning speed">
+            <button type="button" id="g-slow" aria-pressed="false">Slow</button>
+            <button type="button" id="g-med" aria-pressed="true">Medium</button>
+            <button type="button" id="g-fast" aria-pressed="false">Fast</button>
+          </div>
+          <div class="help" style="color:var(--muted);font-size:13.5px;margin-top:6px" id="g-help"></div>
+        </div>
+      </div>
+      <div class="out">
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <p class="verdict-sub" id="vsub"></p>
+        <div class="charts2">
+          <div>
+            <p class="ch-t">Bank and dealer equity after the initial loss</p>
+            <p class="ch-s">Index: 100 just before losses begin.</p>
+            <svg class="chart" id="eqchart" viewBox="0 0 520 300" role="img" aria-label="Equity after the bust"></svg>
+          </div>
+          <div>
+            <p class="ch-t">How markets perceive risk</p>
+            <p class="ch-s">Perceived and underlying annual volatility, %.</p>
+            <svg class="chart" id="bchart" viewBox="0 0 420 300" role="img" aria-label="Underlying and perceived risk"></svg>
+            <div class="legend" aria-hidden="true"><span class="k"><span class="ln" style="background:var(--s1)"></span>Perceived risk</span><span class="k"><span class="ln" style="background:var(--gray)"></span>Underlying risk</span></div>
+          </div>
+        </div>
+        <div style="margin-top:22px">
+          <p class="ch-t">How much does the initial loss matter?</p>
+          <p class="ch-s" id="tip-sub">Largest decline from a 12-month high at each assumed loss level.</p>
+          <svg class="chart" id="tchart" viewBox="0 0 960 300" role="img" aria-label="Tipping curve"></svg>
+          <div class="legend" aria-hidden="true"><span class="k"><span class="ln" style="background:var(--s1)"></span>Your settings</span><span class="k"><span class="ln" style="background:var(--gray)"></span>Same settings, no calm before the bust</span><span class="k"><span class="ln" style="background:var(--crit)"></span>30% decline in modeled equity</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">The starting parameters come from Brunnermeier and Sannikov’s worked example. These scenarios let us explore how the mechanism behaves under different assumptions. Neither is an estimate of losses from AI or a reconstruction of 2008.</p>
+
+    <div class="takeaways">
+      <div><h3>The outcome can change abruptly</h3><p>For smaller losses, bank equity recovers. Increase the loss just beyond a certain point and equity remains low. This is what interests me about dynamic bifurcation: a small change in a parameter can produce a qualitatively different outcome for the whole system.</p><div class="th">Ma and Wang’s dynamic transition theory describes this kind of change as a catastrophic transition.</div></div>
+      <div><h3>A long calm changes the starting conditions</h3><p>During a long calm, markets come to see assets as safer. Banks then hold less capital and borrow more. When a loss eventually arrives, it meets a financial system that has become more vulnerable to it.</p><div class="th">Brunnermeier and Sannikov call this the volatility paradox.</div></div>
+      <div><h3>Banks help create the risk they learn from</h3><p>The feedback continues after losses begin. Banks sell assets, prices move, and markets interpret those movements as evidence of greater risk. Their response creates further price movements. In the coupled model, this can keep the economy in a crisis state.</p><div class="th">In my coupled framework, the interaction between optimization and learning can sustain a second, self-confirming crisis state.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ ONE EVENT ============ -->
+  <section class="block" id="event">
+    <div class="read">
+      <h2>Why track bank stocks?</h2>
+      <p class="intro">To evaluate the monitor, I need an outcome that I can define before I know what happens. I track a 30% decline in bank stocks. It gives me a way to follow stress at banks while I work on the broader question of who would absorb losses from AI investment.</p>
+    </div>
+    <div class="flow">
+      <div><b>Debt builds up</b><span>Mortgages, data centers, commercial property</span></div>
+      <div><b>Some of it goes bad</b><span>The holders of the debt absorb the losses</span></div>
+      <div class="ask"><b>Does it reach banks?</b><span>Possible routes include direct holdings, lending to holders, and contractual obligations</span></div>
+      <div><b>Bank and dealer capital falls</b><span>Asset sales and changing beliefs can deepen losses</span></div>
+      <div class="end"><b>Bank stocks fall 30%</b><span>The event this monitor tracks</span></div>
+    </div>
+    <p class="caption read">The threshold comes from Baron, Verner and Xiong’s study of 46 countries since 1870. They found that bank-stock declines of this size were followed by real GDP about 3% lower three years later, even without a run on deposits. It is a useful outcome to track, but it won’t capture every costly AI correction. A 30% decline by itself also doesn’t establish that the whole financial system is in crisis.</p>
+    <div class="read bubble">
+      <h3>Does this depend on AI being a bubble?</h3>
+      <p>This monitor tracks only the financing. AI could transform the economy and some of the companies paying for it could still lose money. Jordà, Schularick and Taylor’s study of 17 countries over 140 years found that bubbles financed with credit, particularly housing, were followed by deeper recessions and more frequent financial crises. This is why this monitor only looks at the borrowing behind AI.</p>
+    </div>
+  </section>
+
+  <!-- ============ RECORD ============ -->
+  <section class="block" id="record">
+    <div class="read">
+      <h2>The weekly record</h2>
+      <p class="intro">I save each reading so I can look back in three years and see what the monitor said before I knew the outcome.</p>
+    </div>
+    <table class="rec">
+      <thead><tr><th>Week of</th><th>Conditions</th><th>Debt and prices</th><th>Bank stocks</th><th>Event within 3 years?</th></tr></thead>
+      <tbody>
+        <tr><td>December 14, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +43% after inflation; business debt −4.2 and household debt −4.9 pts of GDP; homes −2%</td><td class="n">23.4% below 12-month high</td><td>Open until December 2029</td></tr>
+        <tr><td>December 7, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +43% after inflation; business debt −4.2 and household debt −4.9 pts of GDP; homes −2%</td><td class="n">18.0% below 12-month high</td><td>Open until December 2029</td></tr>
+        <tr><td>November 30, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +55% after inflation; business debt −5.9 and household debt −6.1 pts of GDP; homes −2%</td><td class="n">14.8% below 12-month high</td><td>Open until November 2029</td></tr>
+        <tr><td>November 23, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +65% after inflation; business debt −5.9 and household debt −6.1 pts of GDP; homes −1%</td><td class="n">16.0% below 12-month high</td><td>Open until November 2029</td></tr>
+        <tr><td>November 16, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +65% after inflation; business debt −5.9 and household debt −6.1 pts of GDP; homes −1%</td><td class="n">9.6% below 12-month high</td><td>Open until November 2029</td></tr>
+        <tr><td>November 9, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +55% after inflation; business debt −6.7 and household debt −6.4 pts of GDP; homes −1%</td><td class="n">10.0% below 12-month high</td><td>Open until November 2029</td></tr>
+        <tr><td>November 2, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +55% after inflation; business debt −6.7 and household debt −6.4 pts of GDP; homes −1%</td><td class="n">11.3% below 12-month high</td><td>Open until November 2029</td></tr>
+        <tr><td>October 26, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +55% after inflation; business debt −6.7 and household debt −6.4 pts of GDP; homes +0%</td><td class="n">11.2% below 12-month high</td><td>Open until October 2029</td></tr>
+        <tr><td>October 19, 2026</td><td><b>Moderate</b></td><td class="n">Stocks +55% after inflation; business debt −6.7 and household debt −6.4 pts of GDP; homes +0%</td><td class="n">13.8% below 12-month high</td><td>Open until October 2029</td></tr>
+      </tbody>
+    </table>
+    <p class="caption read">I count the event when the KBW Nasdaq Bank Index closes at least 30% below its highest close in the previous 12 months. It covers a broad group of U.S. bank stocks.</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="block" id="about">
+    <div class="about">
+      <div>
+        <h3>About the monitor</h3>
+        <ul>
+          <li>Each week, I compare public data with U.S. history since 1955.</li>
+          <li>I combine my mathematical work on economic transitions with established financial models, and check the implementation against their published results.</li>
+          <li>Keeping the weekly record lets us assess whether these readings tell us anything useful over time.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Additional Disclaimers</h3>
+        <ul>
+          <li>The monitor does not yet provide validated crisis probabilities. It is not investment advice.</li>
+          <li>I’m tracing how losses on AI investment could reach banks through direct lending, other lenders, and asset prices.</li>
+          <li>The interactive model uses a worked example. The technical note also maps current bank capital into the model, but that exercise still needs validation and covers only part of AI financing.</li>
+          <li>Debt data arrive about six months late and can be revised.</li>
+        </ul>
+      </div>
+    </div>
+    <a class="notelink" href="#note">Read the technical note</a>
+    <h3 class="sources-h">Sources</h3>
+    <ol class="refs">
+      <li>Bank for International Settlements, total credit to non-financial corporations and to households, % of GDP, United States (QUSNAM770A, QUSHAM770A), via FRED; latest observation 2026 Q2.</li>
+      <li>S&amp;P 500 monthly index and CPI (Shiller data, via the datasets/s-and-p-500 repository), CPI extended with FRED CPIAUCSL; S&amp;P CoreLogic Case-Shiller U.S. National Home Price Index (FRED CSUSHPINSA from 1987, extended back to 1975 with the datasets/house-prices-us national series); Cboe VIX (VIXCLS) via FRED.</li>
+      <li>Greenwood, R., Hanson, S. G., Shleifer, A. and Sørensen, J. A. (2022). Predictable financial crises. <i>Journal of Finance</i> 77(2). Summary: <a href="https://cepr.org/voxeu/columns/predictable-financial-crises">VoxEU</a>.</li>
+      <li>Baron, M., Verner, E. and Xiong, W. (2021). Banking crises without panics. <i>Quarterly Journal of Economics</i> 136(1). Summary: <a href="https://news.mit.edu/2021/not-all-banking-crises-involve-panics-0205">MIT News</a>.</li>
+      <li>Brunnermeier, M. K. and Sannikov, Y. (2011). A macroeconomic model with a financial sector. Working paper; published 2014 in the <i>American Economic Review</i> 104(2).</li>
+      <li>Wang, M. L. (2026). Dynamics and equilibrium transitions in economic systems. SSRN. <a href="https://doi.org/10.2139/ssrn.6532978">doi:10.2139/ssrn.6532978</a>. And: A coupled framework for macroeconomic dynamics: application to adaptive learning. SSRN. <a href="https://doi.org/10.2139/ssrn.7175898">doi:10.2139/ssrn.7175898</a>.</li>
+      <li>Ma, T. and Wang, S. (2019). <i>Phase Transition Dynamics</i>, 2nd ed. Springer.</li>
+      <li>Jordà, Ò., Schularick, M. and Taylor, A. M. (2015). Leveraged bubbles. <i>Journal of Monetary Economics</i> 76. <a href="https://www.nber.org/papers/w21486">NBER w21486</a>.</li>
+      <li>KBW Nasdaq Bank Index (^BKX), daily closes from Yahoo Finance, through December 14, 2026.</li>
+      <li>Boz, E. and Mendoza, E. G. (2014). Financial innovation, the discovery of risk, and the U.S. credit crisis. <i>Journal of Monetary Economics</i> 62. <a href="https://www.nber.org/papers/w16020">NBER w16020</a>.</li>
+      <li>Scherer, M. U. and Jenkins, M. (2026). <i>Brace for Impact</i>. Open Markets Institute and Americans for Financial Reform Education Fund. Source for AI lease commitments (about $1.1 trillion at five hyperscalers in Q2 2026, up more than fourteenfold since late 2022) and $3.1 trillion in off-balance-sheet commitments at nine firms, as compiled from company filings and the Wall Street Journal.</li>
+      <li><a href="https://www.federalreserve.gov/releases/z1/">Federal Reserve, Financial Accounts of the United States (Z.1)</a>.</li>
+      <li><a href="https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics">FINRA margin statistics</a>.</li>
+      <li><a href="https://fred.stlouisfed.org/series/BAMLC0A0CM">ICE BofA US Corporate Index option-adjusted spread, via FRED</a>.</li>
+      <li><a href="https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics">Federal Reserve Bank of New York, primary dealer statistics</a>.</li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000019/coreweave-pressreleasepric.htm">CoreWeave, pricing of senior notes, SEC Form 8-K, May 2025</a>.</li>
+      <li><a href="https://www.federalreserve.gov/releases/h8/h8notes.htm">Federal Reserve, Assets and Liabilities of Commercial Banks (H.8), and its notes on reclassified loans</a>.</li>
+      <li><a href="https://www.federalreserve.gov/publications/2026-may-financial-stability-report-funding-risks.htm">Federal Reserve, Financial Stability Report, May 2026, funding risks</a>.</li>
+      <li><a href="https://www.sec.gov/edgar/search/">SEC EDGAR filings of ARCC, BXSL, FSK and OBDC</a>.</li>
+      <li><a href="https://api.fdic.gov/banks/docs/">Call Reports via the FDIC BankFind Suite API</a>.</li>
+      <li><a href="https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/">Meta, Meta announces joint venture with funds managed by Blue Owl Capital to develop Hyperion data center, October 2025</a>.</li>
+      <li><a href="https://www.federalreserve.gov/data/sloos.htm">Federal Reserve, Senior Loan Officer Opinion Survey on Bank Lending Practices</a>.</li>
+      <li><a href="https://www.sec.gov/edgar/search/">SEC EDGAR filings of nine AI firms (XBRL lease disclosures)</a>.</li>
+    </ol>
+  </section>
+
+  </div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="model.js"></script>
+<script>
+const DATA = {"rows":[{"t":1985.0,"lab":"1985 Q1","db":5.3,"dh":2.6,"st":43.8,"hm":-0.88,"tdb":3.8,"tdh":4.6,"tst":15.93,"thm":6.82,"zb":true,"zh":false,"lv":2},{"t":1985.25,"lab":"1985 Q2","db":5.2,"dh":3.4,"st":55.23,"hm":2.51,"tdb":4.04,"tdh":4.58,"tst":16.03,"thm":6.12,"zb":true,"zh":false,"lv":2},{"t":1985.5,"lab":"1985 Q3","db":4.5,"dh":4.8,"st":35.96,"hm":4.96,"tdb":4.16,"tdh":4.6,"tst":16.19,"thm":5.41,"zb":true,"zh":false,"lv":2},{"t":1985.75,"lab":"1985 Q4","db":5.2,"dh":5.9,"st":32.79,"hm":5.2,"tdb":4.2,"tdh":4.64,"tst":16.42,"thm":5.34,"zb":true,"zh":false,"lv":2},{"t":1986.0,"lab":"1986 Q1","db":5.1,"dh":6.5,"st":37.61,"hm":6.73,"tdb":4.22,"tdh":4.7,"tst":16.74,"thm":5.85,"zb":true,"zh":true,"lv":3},{"t":1986.25,"lab":"1986 Q2","db":5.9,"dh":6.6,"st":33.95,"hm":9.26,"tdb":4.3,"tdh":4.7,"tst":17.12,"thm":6.73,"zb":true,"zh":true,"lv":3},{"t":1986.5,"lab":"1986 Q3","db":6.6,"dh":7.4,"st":30.24,"hm":11.32,"tdb":4.38,"tdh":4.7,"tst":17.55,"thm":7.26,"zb":true,"zh":true,"lv":3},{"t":1986.75,"lab":"1986 Q4","db":7.8,"dh":8.2,"st":38.63,"hm":13.05,"tdb":4.4,"tdh":4.7,"tst":17.96,"thm":8.1,"zb":true,"zh":true,"lv":3},{"t":1987.0,"lab":"1987 Q1","db":8.1,"dh":8.1,"st":70.08,"hm":13.6,"tdb":4.4,"tdh":4.7,"tst":18.25,"thm":9.26,"zb":true,"zh":true,"lv":3},{"t":1987.25,"lab":"1987 Q2","db":7.7,"dh":9.0,"st":79.87,"hm":14.45,"tdb":4.4,"tdh":4.72,"tst":18.44,"thm":10.06,"zb":true,"zh":true,"lv":3},{"t":1987.5,"lab":"1987 Q3","db":7.6,"dh":9.6,"st":75.19,"hm":15.26,"tdb":4.4,"tdh":4.8,"tst":18.49,"thm":10.75,"zb":true,"zh":true,"lv":3},{"t":1987.75,"lab":"1987 Q4","db":7.0,"dh":9.1,"st":33.68,"hm":15.94,"tdb":4.48,"tdh":4.8,"tst":18.55,"thm":11.32,"zb":true,"zh":true,"lv":3},{"t":1988.0,"lab":"1988 Q1","db":7.1,"dh":8.1,"st":35.26,"hm":16.11,"tdb":4.5,"tdh":4.8,"tst":18.62,"thm":11.36,"zb":true,"zh":true,"lv":3},{"t":1988.25,"lab":"1988 Q2","db":6.9,"dh":7.8,"st":30.67,"hm":16.3,"tdb":4.54,"tdh":4.8,"tst":18.67,"thm":11.93,"zb":true,"zh":true,"lv":3},{"t":1988.5,"lab":"1988 Q3","db":6.7,"dh":6.9,"st":31.6,"hm":15.36,"tdb":4.6,"tdh":4.82,"tst":18.73,"thm":13.05,"zb":true,"zh":true,"lv":3},{"t":1988.75,"lab":"1988 Q4","db":6.3,"dh":5.5,"st":20.98,"hm":14.97,"tdb":4.6,"tdh":4.9,"tst":18.8,"thm":13.41,"zb":true,"zh":true,"lv":3},{"t":1989.0,"lab":"1989 Q1","db":5.8,"dh":5.4,"st":12.09,"hm":12.31,"tdb":4.68,"tdh":4.98,"tst":18.76,"thm":13.23,"zb":false,"zh":false,"lv":1},{"t":1989.25,"lab":"1989 Q2","db":4.9,"dh":5.1,"st":16.44,"hm":10.12,"tdb":4.7,"tdh":5.06,"tst":18.73,"thm":13.05,"zb":false,"zh":false,"lv":1},{"t":1989.5,"lab":"1989 Q3","db":3.7,"dh":4.1,"st":28.48,"hm":8.24,"tdb":4.7,"tdh":5.04,"tst":18.8,"thm":12.8,"zb":false,"zh":false,"lv":1},{"t":1989.75,"lab":"1989 Q4","db":2.4,"dh":3.4,"st":22.88,"hm":5.78,"tdb":4.7,"tdh":5.02,"tst":19.03,"thm":12.55,"zb":false,"zh":false,"lv":1},{"t":1990.0,"lab":"1990 Q1","db":1.9,"dh":4.2,"st":0.79,"hm":3.75,"tdb":4.7,"tdh":5.0,"tst":18.91,"thm":12.31,"zb":false,"zh":false,"lv":0},{"t":1990.25,"lab":"1990 Q2","db":1.1,"dh":3.3,"st":4.48,"hm":2.27,"tdb":4.68,"tdh":4.98,"tst":18.8,"thm":12.0,"zb":false,"zh":false,"lv":0},{"t":1990.5,"lab":"1990 Q3","db":0.3,"dh":2.7,"st":-14.23,"hm":-1.03,"tdb":4.66,"tdh":4.96,"tst":18.76,"thm":11.69,"zb":false,"zh":false,"lv":0},{"t":1990.75,"lab":"1990 Q4","db":-0.7,"dh":3.0,"st":17.65,"hm":-4.13,"tdb":4.64,"tdh":4.94,"tst":18.73,"thm":11.38,"zb":false,"zh":false,"lv":0},{"t":1991.0,"lab":"1991 Q1","db":-1.6,"dh":3.2,"st":20.91,"hm":-6.47,"tdb":4.62,"tdh":4.92,"tst":18.8,"thm":11.36,"zb":false,"zh":false,"lv":1},{"t":1991.25,"lab":"1991 Q2","db":-2.5,"dh":3.3,"st":21.25,"hm":-6.9,"tdb":4.6,"tdh":4.9,"tst":19.03,"thm":11.34,"zb":false,"zh":false,"lv":1},{"t":1991.5,"lab":"1991 Q3","db":-3.4,"dh":3.0,"st":26.15,"hm":-7.87,"tdb":4.6,"tdh":4.88,"tst":19.23,"thm":11.32,"zb":false,"zh":false,"lv":1},{"t":1991.75,"lab":"1991 Q4","db":-5.2,"dh":3.4,"st":22.78,"hm":-9.56,"tdb":4.6,"tdh":4.86,"tst":19.39,"thm":11.03,"zb":false,"zh":false,"lv":1},{"t":1992.0,"lab":"1992 Q1","db":-5.8,"dh":3.3,"st":22.19,"hm":-10.54,"tdb":4.6,"tdh":4.84,"tst":19.55,"thm":10.75,"zb":false,"zh":false,"lv":1},{"t":1992.25,"lab":"1992 Q2","db":-6.7,"dh":2.7,"st":11.64,"hm":-10.42,"tdb":4.6,"tdh":4.82,"tst":19.47,"thm":10.46,"zb":false,"zh":false,"lv":0},{"t":1992.5,"lab":"1992 Q3","db":-7.1,"dh":2.6,"st":6.6,"hm":-11.29,"tdb":4.6,"tdh":4.8,"tst":19.39,"thm":10.35,"zb":false,"zh":false,"lv":0},{"t":1992.75,"lab":"1992 Q4","db":-8.2,"dh":2.2,"st":11.05,"hm":-11.17,"tdb":4.58,"tdh":4.8,"tst":19.31,"thm":10.23,"zb":false,"zh":false,"lv":0},{"t":1993.0,"lab":"1993 Q1","db":-8.6,"dh":1.2,"st":19.2,"hm":-10.85,"tdb":4.56,"tdh":4.8,"tst":19.26,"thm":10.12,"zb":false,"zh":false,"lv":0},{"t":1993.25,"lab":"1993 Q2","db":-8.4,"dh":1.2,"st":11.84,"hm":-10.03,"tdb":4.54,"tdh":4.8,"tst":19.2,"thm":9.83,"zb":false,"zh":false,"lv":0},{"t":1993.5,"lab":"1993 Q3","db":-8.1,"dh":1.5,"st":33.16,"hm":-7.4,"tdb":4.52,"tdh":4.8,"tst":19.33,"thm":9.55,"zb":false,"zh":false,"lv":1},{"t":1993.75,"lab":"1993 Q4","db":-7.8,"dh":1.7,"st":30.07,"hm":-5.64,"tdb":4.5,"tdh":4.8,"tst":19.47,"thm":9.26,"zb":false,"zh":false,"lv":1},{"t":1994.0,"lab":"1994 Q1","db":-6.9,"dh":1.3,"st":14.26,"hm":-4.36,"tdb":4.5,"tdh":4.8,"tst":19.39,"thm":8.92,"zb":false,"zh":false,"lv":0},{"t":1994.25,"lab":"1994 Q2","db":-6.6,"dh":0.8,"st":10.48,"hm":-3.95,"tdb":4.5,"tdh":4.8,"tst":19.33,"thm":8.58,"zb":false,"zh":false,"lv":0},{"t":1994.5,"lab":"1994 Q3","db":-5.8,"dh":0.9,"st":10.75,"hm":-3.65,"tdb":4.5,"tdh":4.8,"tst":19.26,"thm":8.24,"zb":false,"zh":false,"lv":0},{"t":1994.75,"lab":"1994 Q4","db":-4.7,"dh":0.9,"st":7.93,"hm":-2.73,"tdb":4.5,"tdh":4.8,"tst":19.2,"thm":8.0,"zb":false,"zh":false,"lv":0},{"t":1995.0,"lab":"1995 Q1","db":-3.7,"dh":0.9,"st":11.38,"hm":-2.82,"tdb":4.5,"tdh":4.8,"tst":19.19,"thm":7.76,"zb":false,"zh":false,"lv":0},{"t":1995.25,"lab":"1995 Q2","db":-2.5,"dh":1.6,"st":21.45,"hm":-2.7,"tdb":4.48,"tdh":4.8,"tst":19.26,"thm":7.52,"zb":false,"zh":false,"lv":1},{"t":1995.5,"lab":"1995 Q3","db":-1.7,"dh":2.2,"st":27.56,"hm":-1.62,"tdb":4.46,"tdh":4.8,"tst":19.39,"thm":7.26,"zb":false,"zh":false,"lv":1},{"t":1995.75,"lab":"1995 Q4","db":-0.4,"dh":2.6,"st":30.41,"hm":-1.45,"tdb":4.44,"tdh":4.8,"tst":19.55,"thm":6.99,"zb":false,"zh":false,"lv":1},{"t":1996.0,"lab":"1996 Q1","db":0.1,"dh":3.6,"st":32.57,"hm":-1.39,"tdb":4.42,"tdh":4.8,"tst":19.81,"thm":6.73,"zb":false,"zh":false,"lv":1},{"t":1996.25,"lab":"1996 Q2","db":0.4,"dh":3.6,"st":37.49,"hm":-1.27,"tdb":4.4,"tdh":4.8,"tst":20.17,"thm":6.41,"zb":false,"zh":false,"lv":1},{"t":1996.5,"lab":"1996 Q3","db":0.6,"dh":3.4,"st":35.13,"hm":-1.58,"tdb":4.4,"tdh":4.78,"tst":20.51,"thm":6.1,"zb":false,"zh":false,"lv":1},{"t":1996.75,"lab":"1996 Q4","db":0.4,"dh":3.1,"st":46.64,"hm":-1.75,"tdb":4.4,"tdh":4.76,"tst":20.76,"thm":5.78,"zb":false,"zh":false,"lv":1},{"t":1997.0,"lab":"1997 Q1","db":0.5,"dh":2.9,"st":57.13,"hm":-1.47,"tdb":4.4,"tdh":4.74,"tst":20.91,"thm":5.66,"zb":false,"zh":false,"lv":1},{"t":1997.25,"lab":"1997 Q2","db":1.0,"dh":2.8,"st":77.88,"hm":-1.07,"tdb":4.4,"tdh":4.72,"tst":20.96,"thm":5.54,"zb":false,"zh":false,"lv":1},{"t":1997.5,"lab":"1997 Q3","db":1.7,"dh":3.0,"st":85.98,"hm":-0.43,"tdb":4.4,"tdh":4.7,"tst":21.07,"thm":5.41,"zb":false,"zh":false,"lv":1},{"t":1997.75,"lab":"1997 Q4","db":2.3,"dh":2.4,"st":96.22,"hm":0.66,"tdb":4.4,"tdh":4.7,"tst":21.25,"thm":5.34,"zb":false,"zh":false,"lv":1},{"t":1998.0,"lab":"1998 Q1","db":3.0,"dh":2.6,"st":103.82,"hm":2.44,"tdb":4.4,"tdh":4.7,"tst":21.38,"thm":5.27,"zb":false,"zh":false,"lv":1},{"t":1998.25,"lab":"1998 Q2","db":4.0,"dh":2.8,"st":92.27,"hm":4.09,"tdb":4.4,"tdh":4.7,"tst":21.54,"thm":5.2,"zb":false,"zh":false,"lv":1},{"t":1998.5,"lab":"1998 Q3","db":4.9,"dh":2.5,"st":65.14,"hm":5.11,"tdb":4.4,"tdh":4.7,"tst":21.7,"thm":5.17,"zb":true,"zh":false,"lv":2},{"t":1998.75,"lab":"1998 Q4","db":5.4,"dh":2.6,"st":81.35,"hm":6.21,"tdb":4.4,"tdh":4.7,"tst":22.03,"thm":5.27,"zb":true,"zh":false,"lv":2},{"t":1999.0,"lab":"1999 Q1","db":6.2,"dh":2.4,"st":86.91,"hm":8.17,"tdb":4.48,"tdh":4.7,"tst":22.39,"thm":5.41,"zb":true,"zh":false,"lv":2},{"t":1999.25,"lab":"1999 Q2","db":6.3,"dh":2.7,"st":86.53,"hm":9.4,"tdb":4.5,"tdh":4.7,"tst":22.78,"thm":5.66,"zb":true,"zh":false,"lv":2},{"t":1999.5,"lab":"1999 Q3","db":7.5,"dh":3.1,"st":83.57,"hm":10.49,"tdb":4.54,"tdh":4.7,"tst":22.85,"thm":5.92,"zb":true,"zh":false,"lv":2},{"t":1999.75,"lab":"1999 Q4","db":8.1,"dh":3.5,"st":81.14,"hm":12.35,"tdb":4.6,"tdh":4.7,"tst":23.46,"thm":6.21,"zb":true,"zh":false,"lv":2},{"t":2000.0,"lab":"2000 Q1","db":8.5,"dh":4.1,"st":70.15,"hm":13.01,"tdb":4.6,"tdh":4.7,"tst":24.63,"thm":6.56,"zb":true,"zh":false,"lv":2},{"t":2000.25,"lab":"2000 Q2","db":8.8,"dh":4.2,"st":55.13,"hm":14.17,"tdb":4.68,"tdh":4.7,"tst":25.5,"thm":6.99,"zb":true,"zh":false,"lv":2},{"t":2000.5,"lab":"2000 Q3","db":8.2,"dh":4.5,"st":45.4,"hm":15.19,"tdb":4.7,"tdh":4.7,"tst":26.01,"thm":7.52,"zb":true,"zh":false,"lv":2},{"t":2000.75,"lab":"2000 Q4","db":7.9,"dh":4.8,"st":28.2,"hm":16.12,"tdb":4.7,"tdh":4.7,"tst":26.15,"thm":7.95,"zb":true,"zh":true,"lv":3},{"t":2001.0,"lab":"2001 Q1","db":6.6,"dh":4.9,"st":1.37,"hm":15.64,"tdb":4.7,"tdh":4.7,"tst":26.08,"thm":8.19,"zb":false,"zh":true,"lv":2},{"t":2001.25,"lab":"2001 Q2","db":6.0,"dh":5.5,"st":2.34,"hm":15.0,"tdb":4.7,"tdh":4.7,"tst":26.01,"thm":8.24,"zb":false,"zh":true,"lv":2},{"t":2001.5,"lab":"2001 Q3","db":5.4,"dh":6.9,"st":-6.09,"hm":15.47,"tdb":4.78,"tdh":4.78,"tst":25.93,"thm":8.92,"zb":false,"zh":true,"lv":2},{"t":2001.75,"lab":"2001 Q4","db":4.8,"dh":7.2,"st":-10.76,"hm":16.45,"tdb":4.8,"tdh":4.8,"tst":25.5,"thm":9.31,"zb":false,"zh":true,"lv":2},{"t":2002.0,"lab":"2002 Q1","db":3.7,"dh":7.8,"st":-16.92,"hm":16.26,"tdb":4.8,"tdh":4.8,"tst":25.06,"thm":9.4,"zb":false,"zh":true,"lv":2},{"t":2002.25,"lab":"2002 Q2","db":3.4,"dh":8.5,"st":-29.17,"hm":17.28,"tdb":4.8,"tdh":4.8,"tst":24.63,"thm":9.88,"zb":false,"zh":true,"lv":2},{"t":2002.5,"lab":"2002 Q3","db":2.0,"dh":9.1,"st":-38.93,"hm":18.31,"tdb":4.8,"tdh":4.8,"tst":24.04,"thm":10.23,"zb":false,"zh":true,"lv":2},{"t":2002.75,"lab":"2002 Q4","db":1.7,"dh":9.9,"st":-41.45,"hm":18.84,"tdb":4.78,"tdh":4.8,"tst":23.46,"thm":10.46,"zb":false,"zh":true,"lv":2},{"t":2003.0,"lab":"2003 Q1","db":0.4,"dh":10.9,"st":-45.44,"hm":18.45,"tdb":4.76,"tdh":4.86,"tst":22.88,"thm":10.48,"zb":false,"zh":true,"lv":2},{"t":2003.25,"lab":"2003 Q2","db":-0.6,"dh":13.4,"st":-36.58,"hm":19.24,"tdb":4.74,"tdh":4.9,"tst":22.85,"thm":10.77,"zb":false,"zh":true,"lv":2},{"t":2003.5,"lab":"2003 Q3","db":-0.9,"dh":13.9,"st":-34.87,"hm":20.0,"tdb":4.72,"tdh":4.92,"tst":22.81,"thm":11.32,"zb":false,"zh":true,"lv":2},{"t":2003.75,"lab":"2003 Q4","db":-1.8,"dh":14.4,"st":-23.34,"hm":21.17,"tdb":4.7,"tdh":5.0,"tst":22.78,"thm":11.36,"zb":false,"zh":true,"lv":2},{"t":2004.0,"lab":"2004 Q1","db":-1.5,"dh":14.9,"st":-10.88,"hm":22.71,"tdb":4.7,"tdh":5.08,"tst":22.58,"thm":11.69,"zb":false,"zh":true,"lv":2},{"t":2004.25,"lab":"2004 Q2","db":-2.6,"dh":14.8,"st":-14.19,"hm":24.69,"tdb":4.7,"tdh":5.16,"tst":22.39,"thm":12.31,"zb":false,"zh":true,"lv":2},{"t":2004.5,"lab":"2004 Q3","db":-2.8,"dh":13.8,"st":0.45,"hm":26.13,"tdb":4.7,"tdh":5.28,"tst":22.19,"thm":12.34,"zb":false,"zh":true,"lv":2},{"t":2004.75,"lab":"2004 Q4","db":-2.6,"dh":14.5,"st":-2.74,"hm":26.95,"tdb":4.7,"tdh":5.4,"tst":22.03,"thm":12.57,"zb":false,"zh":true,"lv":2},{"t":2005.0,"lab":"2005 Q1","db":-2.6,"dh":14.0,"st":-4.21,"hm":29.09,"tdb":4.7,"tdh":5.4,"tst":21.87,"thm":13.01,"zb":false,"zh":true,"lv":2},{"t":2005.25,"lab":"2005 Q2","db":-2.2,"dh":13.8,"st":9.66,"hm":30.06,"tdb":4.7,"tdh":5.4,"tst":21.7,"thm":13.03,"zb":false,"zh":true,"lv":2},{"t":2005.5,"lab":"2005 Q3","db":-2.0,"dh":13.8,"st":28.62,"hm":28.86,"tdb":4.7,"tdh":5.46,"tst":22.03,"thm":13.23,"zb":false,"zh":true,"lv":2},{"t":2005.75,"lab":"2005 Q4","db":-1.4,"dh":13.1,"st":29.02,"hm":30.2,"tdb":4.7,"tdh":5.5,"tst":22.39,"thm":13.6,"zb":false,"zh":true,"lv":2},{"t":2006.0,"lab":"2006 Q1","db":-0.5,"dh":13.4,"st":40.88,"hm":30.29,"tdb":4.7,"tdh":5.58,"tst":22.78,"thm":13.98,"zb":false,"zh":true,"lv":2},{"t":2006.25,"lab":"2006 Q2","db":0.6,"dh":11.9,"st":14.84,"hm":25.41,"tdb":4.7,"tdh":5.9,"tst":22.58,"thm":14.23,"zb":false,"zh":true,"lv":2},{"t":2006.5,"lab":"2006 Q3","db":1.3,"dh":11.8,"st":17.99,"hm":22.65,"tdb":4.7,"tdh":6.14,"tst":22.39,"thm":14.36,"zb":false,"zh":true,"lv":2},{"t":2006.75,"lab":"2006 Q4","db":3.1,"dh":11.5,"st":19.71,"hm":19.85,"tdb":4.7,"tdh":6.38,"tst":22.19,"thm":14.42,"zb":false,"zh":true,"lv":2},{"t":2007.0,"lab":"2007 Q1","db":3.8,"dh":11.4,"st":14.23,"hm":15.4,"tdb":4.7,"tdh":6.54,"tst":22.03,"thm":14.46,"zb":false,"zh":true,"lv":2},{"t":2007.25,"lab":"2007 Q2","db":5.7,"dh":11.2,"st":21.71,"hm":9.81,"tdb":4.7,"tdh":6.62,"tst":21.87,"thm":14.45,"zb":false,"zh":false,"lv":1},{"t":2007.5,"lab":"2007 Q3","db":7.1,"dh":10.7,"st":22.01,"hm":5.18,"tdb":4.7,"tdh":6.7,"tst":22.01,"thm":14.42,"zb":false,"zh":false,"lv":1},{"t":2007.75,"lab":"2007 Q4","db":8.0,"dh":9.3,"st":11.76,"hm":-1.02,"tdb":4.7,"tdh":6.86,"tst":21.91,"thm":14.39,"zb":false,"zh":false,"lv":1},{"t":2008.0,"lab":"2008 Q1","db":8.9,"dh":9.2,"st":-0.23,"hm":-7.65,"tdb":4.76,"tdh":6.9,"tst":21.81,"thm":14.36,"zb":false,"zh":false,"lv":1},{"t":2008.25,"lab":"2008 Q2","db":9.4,"dh":7.0,"st":-0.83,"hm":-13.94,"tdb":4.8,"tdh":6.94,"tst":21.71,"thm":14.29,"zb":false,"zh":false,"lv":1},{"t":2008.5,"lab":"2008 Q3","db":10.0,"dh":6.0,"st":-9.8,"hm":-17.17,"tdb":4.8,"tdh":6.92,"tst":21.71,"thm":14.23,"zb":false,"zh":false,"lv":1},{"t":2008.75,"lab":"2008 Q4","db":9.9,"dh":3.5,"st":-34.91,"hm":-20.72,"tdb":4.8,"tdh":6.9,"tst":21.71,"thm":14.17,"zb":false,"zh":false,"lv":1},{"t":2009.0,"lab":"2009 Q1","db":9.3,"dh":2.0,"st":-45.03,"hm":-24.69,"tdb":4.8,"tdh":6.9,"tst":21.7,"thm":13.98,"zb":false,"zh":false,"lv":1},{"t":2009.25,"lab":"2009 Q2","db":8.6,"dh":1.3,"st":-30.48,"hm":-23.64,"tdb":4.86,"tdh":6.9,"tst":21.62,"thm":13.79,"zb":false,"zh":false,"lv":1},{"t":2009.5,"lab":"2009 Q3","db":7.6,"dh":0.9,"st":-25.53,"hm":-23.68,"tdb":4.9,"tdh":6.9,"tst":21.54,"thm":13.6,"zb":false,"zh":false,"lv":1},{"t":2009.75,"lab":"2009 Q4","db":5.2,"dh":0.1,"st":-26.74,"hm":-25.2,"tdb":4.9,"tdh":6.9,"tst":21.45,"thm":13.41,"zb":false,"zh":false,"lv":1},{"t":2010.0,"lab":"2010 Q1","db":3.7,"dh":-1.3,"st":-22.74,"hm":-25.63,"tdb":4.9,"tdh":6.9,"tst":21.38,"thm":13.23,"zb":false,"zh":false,"lv":0},{"t":2010.25,"lab":"2010 Q2","db":0.9,"dh":-3.7,"st":-31.61,"hm":-22.23,"tdb":4.9,"tdh":6.86,"tst":21.32,"thm":13.05,"zb":false,"zh":false,"lv":0},{"t":2010.5,"lab":"2010 Q3","db":-1.0,"dh":-5.6,"st":-28.46,"hm":-22.95,"tdb":4.9,"tdh":6.82,"tst":21.25,"thm":13.03,"zb":false,"zh":false,"lv":0},{"t":2010.75,"lab":"2010 Q4","db":-3.3,"dh":-6.9,"st":-19.57,"hm":-22.26,"tdb":4.9,"tdh":6.78,"tst":21.16,"thm":13.02,"zb":false,"zh":false,"lv":0},{"t":2011.0,"lab":"2011 Q1","db":-4.7,"dh":-8.0,"st":-5.35,"hm":-21.59,"tdb":4.9,"tdh":6.74,"tst":21.07,"thm":13.01,"zb":false,"zh":false,"lv":0},{"t":2011.25,"lab":"2011 Q2","db":-5.8,"dh":-8.1,"st":-6.96,"hm":-17.38,"tdb":4.9,"tdh":6.7,"tst":20.98,"thm":12.79,"zb":false,"zh":false,"lv":0},{"t":2011.5,"lab":"2011 Q3","db":-6.3,"dh":-9.2,"st":-6.99,"hm":-16.53,"tdb":4.88,"tdh":6.68,"tst":20.96,"thm":12.57,"zb":false,"zh":false,"lv":0},{"t":2011.75,"lab":"2011 Q4","db":-6.6,"dh":-8.3,"st":31.99,"hm":-17.46,"tdb":4.86,"tdh":6.66,"tst":21.07,"thm":12.35,"zb":false,"zh":false,"lv":1},{"t":2012.0,"lab":"2012 Q1","db":-6.6,"dh":-9.5,"st":70.15,"hm":-14.02,"tdb":4.84,"tdh":6.64,"tst":21.25,"thm":12.34,"zb":false,"zh":false,"lv":1},{"t":2012.25,"lab":"2012 Q2","db":-6.7,"dh":-11.1,"st":34.32,"hm":-10.17,"tdb":4.82,"tdh":6.62,"tst":21.38,"thm":12.32,"zb":false,"zh":false,"lv":1},{"t":2012.5,"lab":"2012 Q3","db":-5.5,"dh":-12.6,"st":28.97,"hm":-9.97,"tdb":4.8,"tdh":6.6,"tst":21.54,"thm":12.31,"zb":false,"zh":false,"lv":1},{"t":2012.75,"lab":"2012 Q4","db":-3.1,"dh":-14.2,"st":20.48,"hm":-7.75,"tdb":4.8,"tdh":6.58,"tst":21.45,"thm":12.0,"zb":false,"zh":false,"lv":0},{"t":2013.0,"lab":"2013 Q1","db":-2.5,"dh":-14.0,"st":25.86,"hm":-3.67,"tdb":4.8,"tdh":6.56,"tst":21.62,"thm":11.69,"zb":false,"zh":false,"lv":1},{"t":2013.25,"lab":"2013 Q2","db":-0.7,"dh":-13.1,"st":39.48,"hm":-1.14,"tdb":4.8,"tdh":6.54,"tst":21.71,"thm":11.38,"zb":false,"zh":false,"lv":1},{"t":2013.5,"lab":"2013 Q3","db":0.4,"dh":-12.0,"st":40.27,"hm":3.0,"tdb":4.8,"tdh":6.52,"tst":21.71,"thm":11.36,"zb":false,"zh":false,"lv":1},{"t":2013.75,"lab":"2013 Q4","db":1.5,"dh":-10.9,"st":36.94,"hm":6.53,"tdb":4.8,"tdh":6.5,"tst":21.91,"thm":11.34,"zb":false,"zh":false,"lv":1},{"t":2014.0,"lab":"2014 Q1","db":2.7,"dh":-10.5,"st":35.1,"hm":10.64,"tdb":4.8,"tdh":6.44,"tst":22.07,"thm":11.32,"zb":false,"zh":false,"lv":1},{"t":2014.25,"lab":"2014 Q2","db":3.2,"dh":-9.9,"st":43.25,"hm":10.89,"tdb":4.8,"tdh":6.38,"tst":22.19,"thm":11.18,"zb":false,"zh":false,"lv":1},{"t":2014.5,"lab":"2014 Q3","db":3.4,"dh":-10.2,"st":61.85,"hm":13.73,"tdb":4.8,"tdh":6.32,"tst":22.58,"thm":11.34,"zb":false,"zh":false,"lv":1},{"t":2014.75,"lab":"2014 Q4","db":4.0,"dh":-9.8,"st":58.79,"hm":18.36,"tdb":4.8,"tdh":6.26,"tst":22.81,"thm":11.38,"zb":false,"zh":false,"lv":1},{"t":2015.0,"lab":"2015 Q1","db":4.7,"dh":-9.5,"st":45.45,"hm":20.19,"tdb":4.8,"tdh":6.2,"tst":22.88,"thm":12.0,"zb":false,"zh":false,"lv":1},{"t":2015.25,"lab":"2015 Q2","db":5.6,"dh":-8.5,"st":52.53,"hm":16.5,"tdb":4.8,"tdh":6.16,"tst":24.04,"thm":12.32,"zb":true,"zh":false,"lv":2},{"t":2015.5,"lab":"2015 Q3","db":5.6,"dh":-7.6,"st":31.01,"hm":17.92,"tdb":4.8,"tdh":6.12,"tst":25.04,"thm":12.35,"zb":true,"zh":false,"lv":2},{"t":2015.75,"lab":"2015 Q4","db":4.9,"dh":-6.3,"st":40.19,"hm":18.14,"tdb":4.84,"tdh":6.08,"tst":25.86,"thm":12.79,"zb":true,"zh":false,"lv":2},{"t":2016.0,"lab":"2016 Q1","db":6.1,"dh":-5.7,"st":27.44,"hm":16.66,"tdb":4.9,"tdh":6.04,"tst":25.91,"thm":13.02,"zb":true,"zh":false,"lv":2},{"t":2016.25,"lab":"2016 Q2","db":5.9,"dh":-5.0,"st":24.72,"hm":12.66,"tdb":4.9,"tdh":6.0,"tst":25.88,"thm":13.01,"zb":false,"zh":false,"lv":1},{"t":2016.5,"lab":"2016 Q3","db":5.9,"dh":-4.2,"st":24.03,"hm":11.72,"tdb":4.9,"tdh":5.98,"tst":25.86,"thm":12.89,"zb":false,"zh":false,"lv":1},{"t":2016.75,"lab":"2016 Q4","db":5.5,"dh":-4.3,"st":19.96,"hm":11.74,"tdb":4.9,"tdh":5.96,"tst":25.48,"thm":12.78,"zb":false,"zh":false,"lv":1},{"t":2017.0,"lab":"2017 Q1","db":5.7,"dh":-4.1,"st":23.1,"hm":12.15,"tdb":4.9,"tdh":5.94,"tst":25.1,"thm":12.66,"zb":false,"zh":false,"lv":1},{"t":2017.25,"lab":"2017 Q2","db":6.1,"dh":-3.5,"st":21.63,"hm":12.54,"tdb":4.94,"tdh":5.92,"tst":24.72,"thm":12.62,"zb":false,"zh":false,"lv":1},{"t":2017.5,"lab":"2017 Q3","db":6.0,"dh":-2.4,"st":20.61,"hm":12.33,"tdb":5.1,"tdh":5.9,"tst":24.69,"thm":12.58,"zb":false,"zh":false,"lv":1},{"t":2017.75,"lab":"2017 Q4","db":6.0,"dh":-2.1,"st":23.54,"hm":12.05,"tdb":5.18,"tdh":5.82,"tst":24.66,"thm":12.54,"zb":false,"zh":false,"lv":1},{"t":2018.0,"lab":"2018 Q1","db":5.4,"dh":-1.8,"st":22.95,"hm":11.77,"tdb":5.2,"tdh":5.74,"tst":24.63,"thm":12.48,"zb":false,"zh":false,"lv":1},{"t":2018.25,"lab":"2018 Q2","db":5.7,"dh":-2.1,"st":24.25,"hm":11.4,"tdb":5.2,"tdh":5.66,"tst":24.5,"thm":12.42,"zb":false,"zh":false,"lv":1},{"t":2018.5,"lab":"2018 Q3","db":5.0,"dh":-2.4,"st":40.65,"hm":10.59,"tdb":5.2,"tdh":5.58,"tst":24.66,"thm":12.35,"zb":false,"zh":false,"lv":1},{"t":2018.75,"lab":"2018 Q4","db":5.0,"dh":-2.0,"st":17.67,"hm":10.05,"tdb":5.2,"tdh":5.5,"tst":24.63,"thm":12.35,"zb":false,"zh":false,"lv":0},{"t":2019.0,"lab":"2019 Q1","db":4.5,"dh":-2.2,"st":29.91,"hm":9.14,"tdb":5.2,"tdh":5.5,"tst":24.69,"thm":12.34,"zb":false,"zh":false,"lv":1},{"t":2019.25,"lab":"2019 Q2","db":4.1,"dh":-2.2,"st":30.5,"hm":8.92,"tdb":5.2,"tdh":5.5,"tst":25.1,"thm":12.33,"zb":false,"zh":false,"lv":1},{"t":2019.5,"lab":"2019 Q3","db":3.7,"dh":-2.5,"st":29.96,"hm":8.3,"tdb":5.2,"tdh":5.5,"tst":25.86,"thm":12.32,"zb":false,"zh":false,"lv":1},{"t":2019.75,"lab":"2019 Q4","db":3.7,"dh":-2.5,"st":32.85,"hm":8.13,"tdb":5.2,"tdh":5.5,"tst":25.91,"thm":12.32,"zb":false,"zh":false,"lv":1},{"t":2020.0,"lab":"2020 Q1","db":6.5,"dh":-2.5,"st":5.85,"hm":8.96,"tdb":5.2,"tdh":5.5,"tst":25.88,"thm":12.31,"zb":false,"zh":false,"lv":1},{"t":2020.25,"lab":"2020 Q2","db":10.3,"dh":-1.2,"st":21.2,"hm":8.63,"tdb":5.2,"tdh":5.48,"tst":25.86,"thm":12.26,"zb":false,"zh":false,"lv":1},{"t":2020.5,"lab":"2020 Q3","db":10.1,"dh":-0.1,"st":28.03,"hm":10.39,"tdb":5.2,"tdh":5.46,"tst":25.91,"thm":12.2,"zb":true,"zh":false,"lv":2},{"t":2020.75,"lab":"2020 Q4","db":9.7,"dh":0.8,"st":31.27,"hm":13.25,"tdb":5.24,"tdh":5.44,"tst":26.01,"thm":12.31,"zb":true,"zh":false,"lv":2},{"t":2021.0,"lab":"2021 Q1","db":10.2,"dh":1.3,"st":36.31,"hm":15.86,"tdb":5.3,"tdh":5.42,"tst":26.15,"thm":12.32,"zb":true,"zh":false,"lv":2},{"t":2021.25,"lab":"2021 Q2","db":6.8,"dh":1.8,"st":42.72,"hm":18.71,"tdb":5.3,"tdh":5.4,"tst":27.01,"thm":12.34,"zb":true,"zh":false,"lv":2},{"t":2021.5,"lab":"2021 Q3","db":5.9,"dh":1.6,"st":41.0,"hm":21.61,"tdb":5.38,"tdh":5.4,"tst":27.48,"thm":12.35,"zb":true,"zh":false,"lv":2},{"t":2021.75,"lab":"2021 Q4","db":5.2,"dh":1.1,"st":64.08,"hm":22.62,"tdb":5.36,"tdh":5.4,"tst":27.56,"thm":12.48,"zb":false,"zh":false,"lv":1},{"t":2022.0,"lab":"2022 Q1","db":4.2,"dh":0.9,"st":38.47,"hm":26.73,"tdb":5.34,"tdh":5.4,"tst":27.87,"thm":12.58,"zb":false,"zh":false,"lv":1},{"t":2022.25,"lab":"2022 Q2","db":3.6,"dh":0.6,"st":16.62,"hm":26.48,"tdb":5.32,"tdh":5.4,"tst":27.72,"thm":12.66,"zb":false,"zh":false,"lv":1},{"t":2022.5,"lab":"2022 Q3","db":2.2,"dh":0.1,"st":11.7,"hm":22.63,"tdb":5.3,"tdh":5.4,"tst":27.56,"thm":12.89,"zb":false,"zh":false,"lv":1},{"t":2022.75,"lab":"2022 Q4","db":1.7,"dh":-0.1,"st":6.63,"hm":20.03,"tdb":5.3,"tdh":5.4,"tst":27.52,"thm":13.02,"zb":false,"zh":false,"lv":1},{"t":2023.0,"lab":"2023 Q1","db":-2.5,"dh":-0.9,"st":27.95,"hm":18.2,"tdb":5.3,"tdh":5.4,"tst":27.69,"thm":13.05,"zb":false,"zh":false,"lv":1},{"t":2023.25,"lab":"2023 Q2","db":-8.0,"dh":-2.7,"st":18.26,"hm":18.53,"tdb":5.3,"tdh":5.4,"tst":27.56,"thm":13.18,"zb":false,"zh":false,"lv":1},{"t":2023.5,"lab":"2023 Q3","db":-8.9,"dh":-4.3,"st":10.79,"hm":16.52,"tdb":5.3,"tdh":5.4,"tst":27.52,"thm":13.37,"zb":false,"zh":false,"lv":1},{"t":2023.75,"lab":"2023 Q4","db":-10.1,"dh":-5.6,"st":7.66,"hm":12.65,"tdb":5.3,"tdh":5.4,"tst":27.48,"thm":13.25,"zb":false,"zh":false,"lv":0},{"t":2024.0,"lab":"2024 Q1","db":-10.8,"dh":-6.1,"st":12.13,"hm":10.04,"tdb":5.28,"tdh":5.36,"tst":27.44,"thm":13.18,"zb":false,"zh":false,"lv":0},{"t":2024.25,"lab":"2024 Q2","db":-8.9,"dh":-6.8,"st":10.49,"hm":7.72,"tdb":5.26,"tdh":5.32,"tst":27.01,"thm":13.11,"zb":false,"zh":false,"lv":0},{"t":2024.5,"lab":"2024 Q3","db":-8.0,"dh":-6.7,"st":10.01,"hm":4.08,"tdb":5.24,"tdh":5.28,"tst":26.58,"thm":13.05,"zb":false,"zh":false,"lv":0},{"t":2024.75,"lab":"2024 Q4","db":-8.4,"dh":-6.4,"st":13.59,"hm":2.54,"tdb":5.22,"tdh":5.24,"tst":26.15,"thm":13.03,"zb":false,"zh":false,"lv":0},{"t":2025.0,"lab":"2025 Q1","db":-8.2,"dh":-6.2,"st":16.37,"hm":-0.1,"tdb":5.2,"tdh":5.2,"tst":26.08,"thm":13.02,"zb":false,"zh":false,"lv":0},{"t":2025.25,"lab":"2025 Q2","db":-7.8,"dh":-6.2,"st":42.07,"hm":-1.13,"tdb":5.2,"tdh":5.18,"tst":26.58,"thm":13.01,"zb":false,"zh":false,"lv":1},{"t":2025.5,"lab":"2025 Q3","db":-6.7,"dh":-6.1,"st":56.26,"hm":0.08,"tdb":5.2,"tdh":5.16,"tst":27.44,"thm":12.89,"zb":false,"zh":false,"lv":1},{"t":2025.75,"lab":"2025 Q4","db":-5.8,"dh":-5.9,"st":60.43,"hm":1.82,"tdb":5.2,"tdh":5.14,"tst":27.52,"thm":12.78,"zb":false,"zh":false,"lv":1},{"t":2026.0,"lab":"2026 Q1","db":-4.9,"dh":-5.2,"st":53.27,"hm":1.57,"tdb":5.2,"tdh":5.12,"tst":27.69,"thm":12.66,"zb":false,"zh":false,"lv":1},{"t":2026.25,"lab":"2026 Q2","db":-4.2,"dh":-4.9,"st":56.64,"hm":-0.15,"tdb":5.2,"tdh":5.1,"tst":27.95,"thm":12.66,"zb":false,"zh":false,"lv":1}],"now":{"lab":"Latest","db":-4.200000000000003,"dh":-4.900000000000006,"st":43.48719222973736,"hm":-1.8350385647166956,"tdb":5.200000000000003,"tdh":5.100000000000001,"tst":27.949838638146133,"thm":12.657721770400705,"lv":1},"ai":{"lease_add_pp":3.1,"all_pp":9.4,"caption":"This sensitivity case adds reported AI commitments to the debt measure. Data-center lease commitments at five hyperscalers rose by about $1.0 trillion over three years, or 3.1 points of GDP. Treating all $3.1 trillion in off-balance-sheet commitments at nine firms as new debt would add 9.4 points. Business debt growth would then be +5.2 points, still below the +5.2-point threshold. These commitments are not all loans, and this calculation does not measure bank exposure. The figures come from an advocacy report\u2019s compilation of company filings.","note":"I also ask how the chart would change if some commitments were included alongside reported debt. Data-center lease commitments at five hyperscalers rose by about $1.0 trillion over three years, equivalent to 3.1 percentage points of GDP. Treating all $3.1 trillion in off-balance-sheet commitments at nine AI firms as new debt would add 9.4 points. Even on that assumption, business debt growth would be +5.2 points, below the +5.2-point threshold. This is an arithmetic sensitivity case: the commitments are not all loans, and adding them does not measure bank exposure. The figures come from an advocacy report\u2019s compilation of company filings."},"now_text":{"bus":"Stock prices are up 43% after inflation over three years, above the price threshold. Business debt has fallen 4.2 points of GDP over the same period, so the two conditions aren\u2019t present together.","hh":"Household debt has fallen 4.9 points of GDP over three years, and home prices are down 2% after inflation. Neither threshold is exceeded."}};
+
+
+</script>
+<script>
+(function () {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const css = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e); return e;
+}
+function txt(parent, s, x, y, cls, anchor) { const t = el('text', { x, y, class: cls || '', 'text-anchor': anchor || 'start' }, parent); t.textContent = s; return t; }
+function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+function fit(svg, ratio, hmin, hmax) {
+  const W = Math.max(280, Math.round(svg.parentElement.getBoundingClientRect().width));
+  const H = Math.round(Math.min(hmax, Math.max(hmin, W * ratio)));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  return [W, H];
+}
+const fmtS = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+
+// tooltip
+const tip = $('#tip');
+function showTip(ev, rows) {
+  tip.replaceChildren(...rows); tip.style.opacity = '1';
+  const r = tip.getBoundingClientRect(); let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.style.opacity = '0'; };
+function tipRow(value, label, color) {
+  const d = document.createElement('div'); d.className = 'r';
+  if (color) { const i = document.createElement('i'); i.style.background = color; d.appendChild(i); }
+  const b = document.createElement('b'); b.textContent = value; d.appendChild(b);
+  if (label) d.appendChild(document.createTextNode(' ' + label));
+  return d;
+}
+
+// ================= CONDITIONS =================
+const LV = ['Low', 'Moderate', 'High', 'Very high'];
+function drawScale() {
+  const box = $('#scale'); box.replaceChildren();
+  LV.forEach((name, i) => {
+    const c = document.createElement('div'); c.className = 'c' + (i === DATA.now.lv ? ' cur' : '');
+    const b = document.createElement('div'); b.className = 'bar'; b.style.background = css('--lv' + i);
+    const t = document.createElement('div'); t.className = 't'; t.textContent = name;
+    c.append(b, t); box.appendChild(c);
+  });
+  $('#level').textContent = LV[DATA.now.lv];
+}
+const EVENTS = [[1988.5, '1988 S&L crisis'], [2000.2, '2000 dot-com crash'], [2008.7, '2008 crisis'], [2020.2, '2020 pandemic'], [2023.2, '2023 regional banks']];
+function drawStrip() {
+  const svg = $('#strip'); clear(svg);
+  const W = Math.max(280, Math.round(svg.parentElement.getBoundingClientRect().width)), narrow = W < 640;
+  const H = 88; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  const L = 0, R = 0, top = 36, h = 22, n = rows.length + 1, cw = (W - L - R) / n, gap = cw >= 4 ? 1 : 0;
+  const t0 = rows[0].t, X = (t) => L + (t - t0) * 4 * cw;
+  const all = rows.concat([Object.assign({ lab: 'Latest', t: rows[rows.length - 1].t + 0.25 }, DATA.now)]);
+  all.forEach((r, i) => el('rect', { x: L + i * cw, y: top, width: Math.max(cw - gap, 0.8), height: h, fill: css('--lv' + r.lv) }, svg));
+  const used = [[], [], []]; const cwid = 6.6;
+  EVENTS.forEach(([t, name]) => {
+    const x = X(t), lab = narrow ? String(Math.floor(t)) : name, w = lab.length * cwid + 6;
+    const right = x + w > W; const x0 = right ? x - w : x, x1 = right ? x : x + w;
+    let row = 0; while (row < 2 && used[row].some(([a, b]) => x0 < b && x1 > a)) row++;
+    used[row].push([x0, x1]);
+    const y = 10 + row * 11;
+    el('line', { x1: x, x2: x, y1: y + 2, y2: top + h + 4, stroke: css('--ink-2'), 'stroke-width': 1 }, svg);
+    txt(svg, lab, right ? x - 4 : x + 4, y, 'lab', right ? 'end' : 'start');
+  });
+  [1985, 1995, 2005, 2015, 2025].forEach((y) => { const x = X(y); if (x < W - 50) txt(svg, String(y), x, top + h + 18, '', y === 1985 ? 'start' : 'middle'); });
+  txt(svg, 'now', W, top + h + 18, '', 'end');
+  const hit = el('rect', { x: 0, y: top - 4, width: W, height: h + 8, fill: 'transparent' }, svg);
+  hit.addEventListener('pointermove', (ev) => {
+    const bx = svg.getBoundingClientRect(), mx = (ev.clientX - bx.left) * (W / bx.width);
+    const i = Math.min(all.length - 1, Math.max(0, Math.floor((mx - L) / cw))); const r = all[i];
+    showTip(ev, [tipRow(LV[r.lv], ''), tipRow(r.lab, '')]);
+  });
+  hit.addEventListener('pointerleave', hideTip);
+}
+
+// ================= DANGER ZONE =================
+const rows = DATA.rows, now = DATA.now;
+let view = 'bus', ai = false, sel = rows.length; // sel == rows.length means "Latest"
+const zsvg = $('#zchart');
+const VIEWS = {
+  bus: { d: 'db', p: 'st', td: 'tdb', tp: 'tst', z: 'zb', xr: [-50, 110], yr: [-14, 14], xt: [-40, -20, 0, 20, 40, 60, 80, 100], yt: [-10, -5, 0, 5, 10],
+         xl: 'Change in stock prices over 3 years, after inflation (%)', debt: 'Business debt', price: 'Stocks' },
+  hh: { d: 'dh', p: 'hm', td: 'tdh', tp: 'thm', z: 'zh', xr: [-30, 35], yr: [-14, 16], xt: [-30, -20, -10, 0, 10, 20, 30], yt: [-10, -5, 0, 5, 10, 15],
+        xl: 'Change in home prices over 3 years, after inflation (%)', debt: 'Household debt', price: 'Home prices' },
+};
+const EPIS = { bus: { '1987 Q3': '1987', '2000 Q1': '2000', '2008 Q4': '2008', '2021 Q1': '2021' },
+               hh: { '1988 Q1': '1988', '2006 Q1': '2006', '2009 Q4': '2009', '2021 Q4': '2021' } };
+function pointAt(i) { return i >= rows.length ? now : rows[i]; }
+function drawZone() {
+  clear(zsvg);
+  const V = VIEWS[view]; const [W, H] = fit(zsvg, 0.45, 330, 470); const L = W < 560 ? 52 : 64, R = 14, T = 16, B = 58;
+  const narrow = W < 640;
+  const pw = W - L - R, ph = H - T - B;
+  const X = (v) => L + (v - V.xr[0]) / (V.xr[1] - V.xr[0]) * pw;
+  const Y = (v) => T + (1 - (v - V.yr[0]) / (V.yr[1] - V.yr[0])) * ph;
+  const cur = pointAt(sel);
+  // grid
+  for (const v of V.yt) { el('line', { x1: L, x2: L + pw, y1: Y(v), y2: Y(v), stroke: v === 0 ? css('--rule-strong') : css('--rule'), 'stroke-width': 1 }, zsvg); txt(zsvg, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), L - 10, Y(v) + 4, '', 'end'); }
+  for (const v of V.xt.filter((x, i) => !narrow || i % 2 === 0)) { el('line', { x1: X(v), x2: X(v), y1: T, y2: T + ph, stroke: v === 0 ? css('--rule-strong') : css('--rule'), 'stroke-width': 1 }, zsvg); txt(zsvg, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', X(v), T + ph + 20, '', 'middle'); }
+  txt(zsvg, V.xl, L + pw / 2, H - 10, 'lab', 'middle');
+  const yl = txt(zsvg, 'Change in debt over 3 years (points of GDP)', 0, 0, 'lab', 'middle'); yl.setAttribute('transform', `translate(16 ${T + ph / 2}) rotate(-90)`);
+  // danger zone (thresholds known at the selected date)
+  const tx = cur[V.tp], ty = cur[V.td];
+  el('rect', { x: X(tx), y: T, width: L + pw - X(tx), height: Y(ty) - T, fill: css('--zone'), stroke: css('--zone-edge'), 'stroke-width': 1 }, zsvg);
+  // trail: full history faint, last 12 quarters strong
+  const upto = Math.min(sel, rows.length - 1);
+  const pts = []; for (let i = 0; i <= upto; i++) { const r = rows[i]; if (r[V.p] != null) pts.push([i, r]); }
+  if (sel >= rows.length && now[V.p] != null) pts.push([rows.length, now]);
+  const path = (arr) => arr.map(([i, r], k) => (k ? 'L' : 'M') + X(r[V.p]).toFixed(1) + ' ' + Y(r[V.d]).toFixed(1)).join(' ');
+  if (pts.length > 1) el('path', { d: path(pts), fill: 'none', stroke: css('--rule-strong'), 'stroke-width': 1, 'stroke-linejoin': 'round', opacity: 0.85 }, zsvg);
+  const recent = pts.slice(-13);
+  if (recent.length > 1) el('path', { d: path(recent), fill: 'none', stroke: css('--s1'), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, zsvg);
+  // episode labels (only those already reached)
+  for (const [lab, name] of Object.entries(EPIS[view])) {
+    const i = rows.findIndex((r) => r.lab === lab); if (i < 0 || i > upto) continue;
+    const r = rows[i]; if (r[V.p] == null) continue;
+    el('circle', { cx: X(r[V.p]), cy: Y(r[V.d]), r: 3.5, fill: css('--ink-2') }, zsvg);
+    txt(zsvg, name, X(r[V.p]) + 7, Y(r[V.d]) - 7, 'lab halo');
+  }
+  // AI what-if (business view, latest only)
+  const aiCap = $('#aicap');
+  if (view === 'bus' && ai && sel >= rows.length) {
+    const p0 = [X(now.st), Y(now.db)], p1 = [X(now.st), Y(now.db + DATA.ai.lease_add_pp)], p2 = [X(now.st), Y(now.db + DATA.ai.all_pp)];
+    el('line', { x1: p0[0], y1: p0[1], x2: p2[0], y2: p2[1], stroke: css('--ink-2'), 'stroke-width': 1.25 }, zsvg);
+    for (const [p, lab] of [[p1, 'Counting AI leases, +' + DATA.ai.lease_add_pp + ' pts'], [p2, 'Counting all off-balance-sheet commitments, +' + DATA.ai.all_pp + ' pts']]) {
+      el('circle', { cx: p[0], cy: p[1], r: 5.5, fill: css('--surface'), stroke: css('--ink'), 'stroke-width': 2 }, zsvg);
+      txt(zsvg, narrow ? lab.split(',')[0] : lab, p[0] + 11, p[1] + 4, 'lab halo');
+    }
+    aiCap.hidden = false;
+    aiCap.textContent = DATA.ai.caption;
+  } else aiCap.hidden = true;
+  // current point
+  if (cur[V.p] != null) {
+    const cx = X(cur[V.p]), cy = Y(cur[V.d]);
+    el('circle', { cx, cy, r: 8, fill: css('--s1'), stroke: css('--surface'), 'stroke-width': 2.5 }, zsvg);
+    const label = sel >= rows.length ? 'Latest' : cur.lab;
+    const right = cx < L + pw - 120;
+    txt(zsvg, label, right ? cx + 13 : cx - 13, cy - 12, 'labb halo', right ? 'start' : 'end');
+  }
+  // hover layer: nearest point
+  const hit = el('rect', { x: L, y: T, width: pw, height: ph, fill: 'transparent' }, zsvg);
+  hit.addEventListener('pointermove', (ev) => {
+    const box = zsvg.getBoundingClientRect(), sx = W / box.width;
+    const mx = (ev.clientX - box.left) * sx, my = (ev.clientY - box.top) * sx;
+    let best = null, bd = 1e9;
+    for (const [i, r] of pts) { const d = (X(r[V.p]) - mx) ** 2 + (Y(r[V.d]) - my) ** 2; if (d < bd) { bd = d; best = r; } }
+    if (!best || bd > 900) { hideTip(); return; }
+    showTip(ev, [tipRow(best === now ? 'Latest' : best.lab, ''), tipRow(fmtS(best[V.d]) + ' pts', V.debt + ', 3-year change'), tipRow(fmtS(best[V.p], 0) + '%', V.price + ', after inflation'), tipRow((best[V.z] ? 'Inside' : 'Outside') + ' the zone', '')]);
+  });
+  hit.addEventListener('pointerleave', hideTip);
+  // caption
+  const z = $('#zcap');
+  const zoneTxt = `At ${sel >= rows.length ? 'the latest reading' : cur.lab}, the danger zone starts where ${V.debt.toLowerCase()} has grown by more than ${fmtS(ty)} points of GDP and ${V.price.toLowerCase()} by more than ${fmtS(tx, 0)}% over three years. `;
+  if (view === 'bus') z.textContent = zoneTxt + 'Using thresholds calculated from U.S. history through each date, both thresholds were exceeded in 1984–88, before the savings-and-loan crisis, and in 1998–2000, before the dot-com crash, which did not lead to a banking crisis. Both thresholds were also exceeded in 2015–16 and 2020–21, when no crisis followed.' + ' ' + DATA.now_text.bus;
+  else z.textContent = zoneTxt + 'Using thresholds calculated from U.S. history through each date, both thresholds were exceeded in 1986–88, before the savings-and-loan crisis, and continuously from late 2000 to early 2007, before the 2008 crisis.' + ' ' + DATA.now_text.hh;
+  $('#tout').textContent = sel >= rows.length ? 'Latest' : cur.lab;
+  zsvg.setAttribute('aria-label', `Danger-zone chart, ${view === 'bus' ? 'business debt and stocks' : 'household debt and home prices'}, ${sel >= rows.length ? 'latest reading' : cur.lab}: debt ${fmtS(cur[V.d])} points of GDP, prices ${cur[V.p] == null ? 'not available' : fmtS(cur[V.p], 0) + '%'}.`);
+}
+const tsl = $('#tslider'); tsl.max = rows.length; tsl.value = rows.length;
+tsl.addEventListener('input', () => { sel = +tsl.value; stopPlay(); drawZone(); });
+function setView(v) { view = v; $('#v-bus').setAttribute('aria-pressed', String(v === 'bus')); $('#v-hh').setAttribute('aria-pressed', String(v === 'hh')); $('#ai-wrap').style.visibility = v === 'bus' ? 'visible' : 'hidden'; drawZone(); }
+$('#v-bus').addEventListener('click', () => setView('bus'));
+$('#v-hh').addEventListener('click', () => setView('hh'));
+$('#ai').addEventListener('change', (e) => { ai = e.target.checked; if (ai) { sel = rows.length; tsl.value = sel; } drawZone(); });
+let playing = null;
+function stopPlay() { if (playing) { clearInterval(playing); playing = null; $('#play').textContent = 'Replay from 1985'; } }
+$('#play').addEventListener('click', () => {
+  if (playing) { stopPlay(); return; }
+  if (reduceMotion) { sel = rows.length; tsl.value = sel; drawZone(); return; }
+  sel = 0; tsl.value = 0; $('#play').textContent = 'Stop';
+  playing = setInterval(() => { sel++; tsl.value = sel; drawZone(); if (sel >= rows.length) stopPlay(); }, 110);
+});
+
+// ================= MODEL LAB =================
+const M = makeModel(GRID);
+const GAM = { slow: 0.25, med: 1.0, fast: 3.0 };
+const GHELP = { slow: 'Views adjust over about four years.', med: 'Views adjust over about a year.', fast: 'Views adjust over about four months.' };
+const PRE = { dc: { loss: 6, rec: 12 }, mort: { loss: 15, rec: 6 } };
+const st = { preset: 'dc', loss: 6, rec: 12, calm: 5, g: 'med' };
+const sl = { loss: $('#s-loss'), rec: $('#s-rec'), calm: $('#s-calm') };
+function syncControls() {
+  sl.loss.value = st.loss; sl.rec.value = st.rec; sl.calm.value = st.calm;
+  $('#o-loss').textContent = st.loss + '%'; $('#o-rec').textContent = st.rec + (st.rec === 1 ? ' month' : ' months');
+  $('#o-calm').textContent = st.calm + (st.calm === 1 ? ' year' : ' years');
+  for (const k of ['slow', 'med', 'fast']) $('#g-' + k).setAttribute('aria-pressed', String(st.g === k));
+  $('#g-help').textContent = GHELP[st.g];
+  $('#p-dc').setAttribute('aria-pressed', String(st.preset === 'dc')); $('#p-mort').setAttribute('aria-pressed', String(st.preset === 'mort'));
+}
+function choosePreset(p) { st.preset = p; st.loss = PRE[p].loss; st.rec = PRE[p].rec; syncControls(); runLab(); }
+$('#p-dc').addEventListener('click', () => choosePreset('dc'));
+$('#p-mort').addEventListener('click', () => choosePreset('mort'));
+for (const k of ['loss', 'rec', 'calm']) sl[k].addEventListener('input', () => {
+  st[k] = +sl[k].value; if (k !== 'calm') st.preset = null; syncControls(); scheduleRun();
+});
+for (const k of ['slow', 'med', 'fast']) $('#g-' + k).addEventListener('click', () => { st.g = k; syncControls(); runLab(); });
+let rt = 0; function scheduleRun() { clearTimeout(rt); rt = setTimeout(runLab, 60); }
+
+function axes(svg, W, H, L, R, T, B, xr, yr, xt, yt, xfmt, yfmt) {
+  const pw = W - L - R, ph = H - T - B;
+  const X = (v) => L + (v - xr[0]) / (xr[1] - xr[0]) * pw, Y = (v) => T + (1 - (v - yr[0]) / (yr[1] - yr[0])) * ph;
+  for (const v of yt) { el('line', { x1: L, x2: L + pw, y1: Y(v), y2: Y(v), stroke: css('--rule'), 'stroke-width': 1 }, svg); txt(svg, yfmt(v), L - 8, Y(v) + 4, '', 'end'); }
+  el('line', { x1: L, x2: L + pw, y1: T + ph, y2: T + ph, stroke: css('--rule-strong'), 'stroke-width': 1 }, svg);
+  for (const v of xt) txt(svg, xfmt(v), X(v), T + ph + 18, '', 'middle');
+  return { X, Y, pw, ph };
+}
+function line(svg, xs, ys, X, Y, color, w) {
+  let d = ''; for (let i = 0; i < xs.length; i++) d += (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(ys[i]).toFixed(1);
+  return el('path', { d, fill: 'none', stroke: color, 'stroke-width': w || 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+}
+function hoverX(svg, W, L, pw, xs, getRows) {
+  const hit = el('rect', { x: L, y: 0, width: pw, height: svg.viewBox.baseVal.height, fill: 'transparent' }, svg);
+  const cross = el('line', { x1: 0, x2: 0, y1: 8, y2: svg.viewBox.baseVal.height - 26, stroke: css('--rule-strong'), 'stroke-width': 1, opacity: 0 }, svg);
+  hit.addEventListener('pointermove', (ev) => {
+    const box = svg.getBoundingClientRect(), sx = W / box.width, mx = (ev.clientX - box.left) * sx;
+    const res = getRows(mx); if (!res) { hideTip(); cross.setAttribute('opacity', 0); return; }
+    cross.setAttribute('x1', res.x); cross.setAttribute('x2', res.x); cross.setAttribute('opacity', 1);
+    showTip(ev, res.rows);
+  });
+  hit.addEventListener('pointerleave', () => { hideTip(); cross.setAttribute('opacity', 0); });
+}
+
+function runLab() {
+  const opt = { calm: st.calm, loss: st.loss / 100, gamma: GAM[st.g], rec: st.rec / 12, sig0: 0.10, sigL: 0.035, horizon: 2.0 };
+  const res = M.simulate(opt);
+  // verdict
+  const fall = Math.round(res.worst * 100);
+  const v = $('#verdict'), sub = $('#vsub');
+  if (res.when !== null) {
+    const mo = Math.max(1, Math.round(res.when * 12));
+    v.replaceChildren(document.createTextNode(`Bank and dealer equity reaches a 30% fall after ${mo} ${mo === 1 ? 'month' : 'months'}. Its largest 12-month decline is ${fall >= 95 ? 'more than 95%' : fall + '%'}. `));
+    const t = document.createElement('span'); t.className = 'tag hit'; t.textContent = 'Model threshold reached'; v.appendChild(t);
+  } else {
+    v.replaceChildren(document.createTextNode(fall < 1 ? 'Bank and dealer equity remains roughly stable as earnings cover the losses. ' : `Bank and dealer equity falls at most ${fall}% in any 12-month period. `));
+    const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'Below the model threshold'; v.appendChild(t);
+  }
+  const before = (res.pre.s * 100).toFixed(1);
+  let peak = 0; for (let i = 0; i < res.T.length; i++) if (res.T[i] > 0 && res.S[i] > peak) peak = res.S[i];
+  const ratio = peak / opt.sigL;
+  sub.textContent = `When losses begin, markets perceive annual volatility of ${before}%. Underlying volatility is 3.5%.` + (ratio > 1.3 && peak > res.pre.s * 1.1 ? ` The market’s own price movements then raise perceived volatility to ${(peak * 100).toFixed(1)}%, or ${ratio.toFixed(1)} times the underlying level.` : '');
+  drawEquity(res); drawBelief(res, opt); drawTipping(opt);
+}
+function drawEquity(res) {
+  const svg = $('#eqchart'); clear(svg);
+  const [W, H] = fit(svg, 0.6, 230, 280); const L = 40, R = 14, T = 12, B = 30;
+  const post = []; for (let i = 0; i < res.T.length; i++) if (res.T[i] > 0) post.push([res.T[i] * 12, res.I[i] * 100]);
+  post.unshift([0, 100]);
+  const A = axes(svg, W, H, L, R, T, B, [0, 24], [0, 120], W < 400 ? [0, 12, 24] : [0, 6, 12, 18, 24], [0, 50, 100], (v) => v === 0 ? 'bust' : v + ' mo', (v) => String(v));
+  el('line', { x1: L, x2: L + A.pw, y1: A.Y(70), y2: A.Y(70), stroke: css('--crit'), 'stroke-width': 1.5 }, svg);
+  txt(svg, '30% fall', L + A.pw - 4, A.Y(70) - 6, 'lab halo', 'end');
+  line(svg, post.map((p) => p[0]), post.map((p) => p[1]), A.X, A.Y, res.I.at(-1) < 1 ? css('--crit') : css('--s1'), 2);
+  if (res.when !== null) { const k = post.findIndex((p) => p[0] >= res.when * 12 - 1e-9); if (k >= 0) el('circle', { cx: A.X(post[k][0]), cy: A.Y(post[k][1]), r: 5, fill: css('--crit'), stroke: css('--surface'), 'stroke-width': 2 }, svg); }
+  const last = post[post.length - 1];
+  el('circle', { cx: A.X(last[0]), cy: A.Y(last[1]), r: 4.5, fill: css('--s1'), stroke: css('--surface'), 'stroke-width': 2 }, svg);
+  txt(svg, Math.round(last[1]).toString(), A.X(last[0]) - 8, A.Y(last[1]) - 9, 'labb halo', 'end');
+  hoverX(svg, W, L, A.pw, null, (mx) => {
+    const m = (mx - L) / A.pw * 24; if (m < 0 || m > 24) return null;
+    let k = 0, bd = 1e9; post.forEach((p, i) => { const d = Math.abs(p[0] - m); if (d < bd) { bd = d; k = i; } });
+    return { x: A.X(post[k][0]), rows: [tipRow(Math.round(post[k][1]).toString(), 'equity, 100 = before the bust', css('--s1')), tipRow(post[k][0].toFixed(0) + ' months', 'after the bust')] };
+  });
+  svg.setAttribute('aria-label', `Bank and dealer equity after the bust: ends at ${Math.round(last[1])} after 24 months; worst 12-month fall ${Math.round(res.worst * 100)}%.`);
+}
+function drawBelief(res, opt) {
+  const svg = $('#bchart'); clear(svg);
+  const [W, H] = fit(svg, 0.6, 230, 280); const L = 38, R = 12, T = 12, B = 30;
+  const t0 = -Math.max(opt.calm, 1);
+  const xs = [t0], ys = [opt.calm > 0 ? 10 : res.S[0] * 100];
+  for (let i = 0; i < res.T.length; i++) { xs.push(res.T[i]); ys.push(res.S[i] * 100); }
+  const ymax = Math.max(12, Math.ceil(Math.max(...ys) / 2) * 2 + 2);
+  const xt = []; const span = 2 - t0, stepY = span <= 7 && W > 360 ? 1 : span <= 10 ? 2 : 4; for (let v = Math.ceil(t0); v <= 2; v++) if (v === 0 || v === 2 || (v % stepY === 0 && v < -1)) xt.push(v);
+  const A = axes(svg, W, H, L, R, T, B, [t0, 2], [0, ymax], xt, [0, 5, 10].concat(ymax > 15 ? [15] : []), (v) => v === 0 ? 'bust' : (v < 0 ? v + ' y' : '+' + v + ' y'), (v) => v + '%');
+  if (opt.calm > 0) { el('rect', { x: A.X(t0), y: T, width: A.X(0) - A.X(t0), height: A.ph, fill: css('--s1-wash') }, svg); txt(svg, 'calm', A.X(t0) + 6, T + 16, 'lab'); }
+  line(svg, [t0, 2], [opt.sigL * 100, opt.sigL * 100], A.X, A.Y, css('--gray'), 2);
+  line(svg, xs, ys, A.X, A.Y, css('--s1'), 2);
+  hoverX(svg, W, L, A.pw, null, (mx) => {
+    const t = t0 + (mx - L) / A.pw * (2 - t0); if (t < t0 || t > 2) return null;
+    let k = 0, bd = 1e9; xs.forEach((x, i) => { const d = Math.abs(x - t); if (d < bd) { bd = d; k = i; } });
+    return { x: A.X(xs[k]), rows: [tipRow(ys[k].toFixed(1) + '%', 'perceived risk', css('--s1')), tipRow((opt.sigL * 100).toFixed(1) + '%', 'underlying risk', css('--gray')), tipRow(xs[k] < 0 ? Math.abs(xs[k]).toFixed(1) + ' years before the bust' : (xs[k] * 12).toFixed(0) + ' months after the bust', '')] };
+  });
+}
+function drawTipping(opt) {
+  const svg = $('#tchart'); clear(svg);
+  const [W, H] = fit(svg, 0.3, 230, 300); const L = 46, R = 14, T = 14, B = 40;
+  const losses = []; for (let x = 0; x <= 30; x += 1) losses.push(x);
+  const cur = losses.map((x) => M.simulate(Object.assign({}, opt, { loss: x / 100, keep: false })).worst * 100);
+  const base = losses.map((x) => M.simulate(Object.assign({}, opt, { calm: 0, loss: x / 100, keep: false })).worst * 100);
+  const A = axes(svg, W, H, L, R, T, B, [0, 30], [0, 100], W < 500 ? [0, 10, 20, 30] : [0, 5, 10, 15, 20, 25, 30], [0, 30, 50, 100], (v) => v + '%', (v) => v + '%');
+  txt(svg, 'Losses at banks and dealers, share of their capital', L + A.pw / 2, H - 4, 'lab', 'middle');
+  el('line', { x1: L, x2: L + A.pw, y1: A.Y(30), y2: A.Y(30), stroke: css('--crit'), 'stroke-width': 1.5 }, svg);
+  line(svg, losses, base, A.X, A.Y, css('--gray'), 2);
+  line(svg, losses, cur, A.X, A.Y, css('--s1'), 2);
+  const crit = M.criticalLoss(opt);
+  if (crit !== null) {
+    const cx = A.X(crit * 100);
+    el('line', { x1: cx, x2: cx, y1: T, y2: T + A.ph, stroke: css('--ink-2'), 'stroke-width': 1 }, svg);
+    txt(svg, `Tipping point ≈ ${(crit * 100).toFixed(1)}%`, cx + (crit * 100 > 22 ? -8 : 8), A.Y(68), 'labb halo', crit * 100 > 22 ? 'end' : 'start');
+  }
+  const cx = A.X(opt.loss * 100), here = M.simulate(Object.assign({}, opt, { keep: false })).worst * 100;
+  el('circle', { cx, cy: A.Y(here), r: 6, fill: css('--s1'), stroke: css('--surface'), 'stroke-width': 2.5 }, svg);
+  const leftSide = crit !== null && opt.loss < crit; txt(svg, 'your loss', cx + (leftSide ? -10 : 10), A.Y(here) + (here > 60 ? 20 : -12), 'lab halo', leftSide ? 'end' : 'start');
+  $('#tip-sub').textContent = crit === null
+    ? 'The chart shows the largest 12-month decline at each loss level. With these settings, even a loss of 40% of capital does not produce a 30% fall in equity.'
+    : `The chart shows the largest 12-month decline at each loss level. With these settings, a loss of about ${(crit * 100).toFixed(1)}% of capital produces a 30% fall in equity.`;
+  hoverX(svg, W, L, A.pw, null, (mx) => {
+    const x = Math.round((mx - L) / A.pw * 30); if (x < 0 || x > 30) return null;
+    return { x: A.X(x), rows: [tipRow(Math.round(cur[x]) + '%', 'worst fall, your settings', css('--s1')), tipRow(Math.round(base[x]) + '%', 'worst fall, no calm', css('--gray')), tipRow(x + '%', 'loss at banks and dealers')] };
+  });
+  svg.setAttribute('aria-label', crit === null ? 'Loss threshold: a loss of 40% of capital does not produce a 30% fall in equity.' : `Loss threshold: about ${(crit * 100).toFixed(1)}% of capital produces a 30% fall in equity.`);
+}
+
+// redraw on theme change and resize-insensitive (SVG scales)
+function redrawAll() { drawScale(); drawStrip(); drawZone(); runLab(); }
+const mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redrawAll, 150); });
+syncControls(); drawScale(); drawStrip(); drawZone(); runLab();
+})();
+</script>{% endraw %}
