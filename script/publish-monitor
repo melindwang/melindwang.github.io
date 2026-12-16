@@ -1,43 +1,145 @@
 #!/usr/bin/env python3
-"""Publish the Financial Transition Monitor's built pages under /monitor/, inside this site's header.
+"""Run script/publish-monitor PATH/TO/financial-transition-monitor/docs.
 
-    script/publish-monitor PATH/TO/financial-transition-monitor/docs
-
-Copies index.html (the monitor), note.html (a redirect to its #note section) and the images the pages use
-(*.jpg, *.png) into monitor/. Each page is served
-as built, with three additions: front matter so Jekyll processes it, this site's header styles and
-theme script in <head> (_includes/monitor-head.html), and the site header at the top of <body>
-(_includes/site-head.html). Everything else is wrapped in {% raw %} so Liquid leaves the page's own
-code untouched. Commit and push monitor/ afterwards.
+The weekly job commits only monitor/. Keep the site's templates separate from
+the generated edition, model and reference material. No extra dependencies.
 """
-import pathlib
-import shutil
+import json
+import re
 import sys
-
-PAGES = ("index.html", "note.html")
-OPEN, CLOSE = "{% raw %}", "{% endraw %}"
-
-
-def wrap(html: str) -> str:
-    if CLOSE in html:
-        raise SystemExit("page contains {% endraw %}; it can't be wrapped safely")
-    head_end = html.index("</head>")
-    body_open = html.index(">", html.index("<body")) + 1
-    return ("---\nlayout: null\n---\n" + OPEN + html[:head_end]
-            + CLOSE + "{% include monitor-head.html %}" + OPEN + html[head_end:body_open]
-            + CLOSE + "{% include site-head.html %}" + OPEN + html[body_open:] + CLOSE + "\n")
+from datetime import datetime
+from html import unescape
+from pathlib import Path
 
 
-def main(src: str) -> None:
-    out = pathlib.Path(__file__).resolve().parents[1] / "monitor"
+def field(pattern, source):
+    match = re.search(pattern, source, re.S)
+    if not match:
+        raise ValueError(f"Unexpected monitor format, missing {pattern}")
+    return match[1]
+
+
+def recent_readings(source):
+    table = field(r'<table class="rec">(.*?)</table>', source)
+    readings = []
+    for row in re.findall(r'<tr>(.*?)</tr>', table, re.S):
+        cells = re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S)
+        if not cells:
+            continue
+        date, rating, _, bank, *_ = cells
+        gap = re.search(r'([\d.]+)% below', bank)
+        readings.append({
+            "date": datetime.strptime(date, "%B %d, %Y").date().isoformat(),
+            "label": date.split()[0][:3] + " " + date.split()[1].rstrip(","),
+            "rating": re.sub(r'<[^>]+>', '', rating),
+            "gap": float(gap[1]) if gap else None,
+        })
+    return sorted(readings, key=lambda r: r["date"])[-9:]
+
+
+def story(readings, data):
+    latest = readings[-1]
+    rating = latest["rating"].lower()
+    headline = "How much have U.S. companies borrowed?"
+    intro = f"This week’s U.S. debt and price rating is {rating}."
+    if len(readings) > 1 and all(r["gap"] is not None for r in readings[-2:]):
+        previous = readings[-2]
+        old, new = previous["gap"], latest["gap"]
+        if new > old:
+            lead = "Bank stocks fell again." if len(readings) >= 3 and readings[-3]["gap"] is not None and readings[-3]["gap"] < old else "Bank stocks fell."
+            change = "widened to"
+        elif new < old:
+            lead = "Bank stocks are closer to their high."
+            change = "narrowed to"
+        else:
+            lead = "The gap is unchanged."
+            change = "stayed at"
+        if rating == previous["rating"].lower():
+            headline = f"{lead} Why is the rating still {rating}?"
+        else:
+            headline = f"Why did the U.S. rating change to {rating}?"
+        intro = (f'On {previous["label"]}, bank stocks closed {old:g}% below their 12-month high. '
+                 f'By {latest["label"]}, the gap had {change} {new:g}%.')
+    n = data["now"]
+    if (rating in ("high", "very high") or n["dh"] > n["tdh"] or n["hm"] > n["thm"]
+            or abs(n["st"]) < 0.5 or abs(n["db"]) < 0.05):
+        detail = data["now_text"]["bus"] + " " + data["now_text"]["hh"]
+    else:
+        move = "rose" if n["st"] > 0 else "fell"
+        debt = "rose" if n["db"] > 0 else "fell"
+        detail = (f'Over the past three years, U.S. stocks {move} {abs(n["st"]):.0f}% after inflation. '
+                  f'Business debt {debt} by {abs(n["db"]):.1f} percentage points as a share of GDP.')
+    return dict(headline=headline, intro=intro, detail=detail)
+
+
+def page(section, title, body, **metadata):
+    fields = dict(layout="monitor", section=section, title=title, **metadata)
+    front = "\n".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in fields.items())
+    return f"---\n{front}\n---\n{body}\n"
+
+
+def raw(html):
+    if "{% endraw %}" in html:
+        raise ValueError("Unsafe Liquid delimiter in generated content")
+    return "{% raw %}" + html + "{% endraw %}"
+
+
+def build(source):
+    edition = field(r'id="wk">Week of ([^<]+)', source)
+    readings = recent_readings(source)
+    data = json.loads(field(r'const DATA = (.*?);\s*\n', source))
+    if readings[-1]["date"] != datetime.strptime(edition, "%B %d, %Y").date().isoformat():
+        raise ValueError("The current edition and weekly record disagree")
+    lease = re.search(r'Future lease payments reported by (\d+) firms total ([^<]+?)\. These payments', source)
+    leases = ""
+    if lease:
+        amount, _, change = unescape(lease[2]).partition(", ")
+        count = "Nine" if lease[1] == "9" else lease[1]
+        leases = f'{count} companies reported {amount} in future lease payments'
+        leases += (", " + change if change else "") + "."
+    grid = "const GRID = " + field(r'const GRID = (.*?)</script>', source).strip()
+    if "function makeModel(" not in grid:
+        raise ValueError("Missing stress-test model")
+    css = field(r'<style>(.*?)</style>', source)
+    methods = field(r'(<div class="week" id="week".*?)<!-- =+ TECHNICAL NOTE', source)
+    note = field(r'(<section class="block note" id="note">.*?)<footer>', source)
+    plots = field(r'(<script>\s*const DATA = .*?</script>\s*<script>.*?</script>)', source)
+    plots = plots.replace(grid, "")
+    plots = plots.replace("A.X, A.Y, css('--s1'), 2);\n  if (res.when",
+                          "A.X, A.Y, res.I.at(-1) < 1 ? css('--crit') : css('--s1'), 2);\n  if (res.when")
+    math = field(r'(<script>\s*const LAND = .*?</script>)', source)
+    # Keep one account of bank performance, drawn from the published weekly observations.
+    methods = re.sub(r'<li><b>Bank stocks[^<]*</b>.*?</li>', '', methods)
+    methods = methods.replace("Explore an AI-commitment sensitivity case", "What if we counted AI commitments as debt?")
+    methods = methods.replace("If losses reach banks, how do they spread?", "More stress tests")
+    methods = methods.replace("I want to be able to look back at what the monitor said before the outcome was known. Weekly readings are recorded, in which I hope to eventually record whether or not a bank-stock decline actually occurs.",
+                              "I save each reading so I can look back in three years and see what the monitor said before I knew the outcome.")
+    methods = methods.replace("AI may transform the economy and I wanted to look at how the losses could be absorbed. What matters here is how those losses would be absorbed.", "AI could transform the economy and some of the companies paying for it could still lose money.")
+    methods = re.sub(r'<ol class="chain">.*?</ol>', '<a class="next" href="stress-test.html">Start with the $7 and $8 example</a>', methods, flags=re.S)
+    return {
+        "index.html": page("week", "This week in finance", "{% include monitor/week.html %}",
+                           edition=edition, readings=readings, leases=leases, **story(readings, data)),
+        "methods.css": css.strip() + "\n",
+        "model.js": grid + "\n",
+        "methods.html": page("methods", "Methods and data",
+            '<div class="wrap references">\n{% include monitor/methods.html %}\n' +
+            raw(methods + '</div>\n<div class="tip" id="tip" role="tooltip"></div>\n'
+                '<script src="model.js"></script>\n' + plots), edition=edition),
+        "note.html": page("methods", "Technical note",
+            '<div class="wrap references"><a class="next back" href="methods.html">Back to methods and data</a>' +
+            raw(note.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1) + '</div>\n' + math),
+            edition=edition, math=True),
+    }
+
+
+def main(src):
+    out = Path(__file__).resolve().parents[1] / "monitor"
     out.mkdir(exist_ok=True)
-    for name in PAGES:
-        page = (pathlib.Path(src) / name).read_text(encoding="utf-8")
-        (out / name).write_text(wrap(page), encoding="utf-8")
-        print("published", out / name)
-    for img in sorted(pathlib.Path(src).glob("*.jpg")) + sorted(pathlib.Path(src).glob("*.png")):
-        shutil.copyfile(img, out / img.name)
-        print("published", out / img.name)
+    files = build((Path(src) / "index.html").read_text(encoding="utf-8"))
+    for name, content in files.items():
+        content = '\n'.join(line.rstrip() for line in content.splitlines()) + '\n'
+        (out / name).write_text(content, encoding="utf-8")
+        print("published", name)
 
 
 if __name__ == "__main__":

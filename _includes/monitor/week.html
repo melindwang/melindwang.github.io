@@ -1,0 +1,52 @@
+<section class="front wrap" id="week">
+  <article>
+    <div class="kicker">This week in finance</div>
+    <h1>{{ page.headline | escape }}</h1>
+    <p class="lede">{{ page.intro | escape }}</p>
+    <p>I don’t use bank stocks to set the rating. I look for borrowing to rise along with prices. {{ page.detail | escape }} <a href="methods.html#zone">See the history</a></p>
+  </article>
+  <figure>
+    <div class="apart">
+      <b>How far bank stocks have fallen</b>
+      <button id="compare" aria-controls="comparison" aria-expanded="true" hidden>Chart</button>
+    </div>
+    <div class="ui">Change from the highest close in the previous 12 months</div>
+    <div class="chart" id="bankChart"></div>
+    <table id="comparison">
+      <thead><tr><th>Week of</th><th>Bank stocks</th><th>Debt &amp; prices</th></tr></thead>
+      <tbody>
+        {% for row in page.readings %}
+        <tr><th scope="row"><time datetime="{{ row.date }}">{{ row.label }}</time></th>
+          <td data-gap="{{ row.gap }}">{% if row.gap %}−{{ row.gap }}%{% else %}Unavailable{% endif %}</td>
+          <td>{{ row.rating | escape }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <figcaption>Source: KBW Nasdaq Bank Index. <a href="methods.html#event">Why I track a 30% decline</a></figcaption>
+  </figure>
+</section>
+<section class="wrap double">
+  <div class="left">
+    <div class="kicker">Financing AI</div>
+    <h2>Who pays for a data center?</h2>
+    <div class="art">{% include monitor/campus.html %}</div>
+  </div>
+  <div>
+    <h2>What happens if…</h2>
+    <p class="ui">Suppose I borrow $600 million to build a data center and lease the whole building to one AI company.</p>
+    {% include monitor/questions.html %}
+  </div>
+</section>
+<section class="wrap more">
+  <div>
+    <h2>The rent still comes due</h2>
+    <p>{% if page.leases != "" %}{{ page.leases | escape }} I can’t tell from that figure alone how much rent is for data centers. {% endif %}My debt measure leaves out future rent.</p>
+    <a class="next" href="data-center.html#rent">Follow a missed payment</a>
+  </div>
+  <div>
+    <h2>How much can banks lose?</h2>
+    <p>Suppose I knew how much of a loss would reach banks. I’d still want to know how quickly they had to take it. Try spreading the same loss over six months and then a year.</p>
+    <a class="next" href="stress-test.html">Run the stress test</a>
+  </div>
+</section>
+<script src="week.js"></script>

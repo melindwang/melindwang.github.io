@@ -1,0 +1,85 @@
+---
+layout: monitor
+section: experiment
+title: How much can banks lose and still recover?
+---
+
+<div class="wrap lab">
+  <div class="storyhead">
+    <div class="kicker">Stress test &nbsp; / &nbsp; A model experiment</div>
+    <h1>How much can banks lose and still recover?</h1>
+    <p class="lede">
+      Suppose banks and securities dealers start with $100 of their own money. Over a year they lose $7.
+      What happens if they lose $8 instead?
+    </p>
+  </div>
+  <section class="study">
+    <div>
+      <div class="control">
+        <div class="apart">
+          <label for="loss">Initial loss</label><output id="lossO" for="loss"></output>
+        </div>
+        <input type="range" id="loss" min="0" max="20" step=".1" value="7" />
+      </div>
+      <div class="buttons"><button id="seven">Try 7%</button><button id="eight">Try 8%</button></div>
+      <p class="ui" id="assume"></p>
+      <details>
+        <summary>Change the assumptions</summary>
+        <div class="control">
+          <div class="apart">
+            <label for="months">Time to take the loss</label><output id="monthsO" for="months"></output>
+          </div>
+          <input type="range" id="months" min="1" max="24" step="1" value="12" />
+        </div>
+        <div class="control">
+          <div class="apart">
+            <label for="years">Years of calm beforehand</label><output id="yearsO" for="years"></output>
+          </div>
+          <input type="range" id="years" min="0" max="15" step="1" value="5" />
+        </div>
+        <label class="control apart"
+          >How fast do beliefs change?
+          <select id="pace">
+            <option value=".25">Slowly</option>
+            <option value="1" selected>Moderately</option>
+            <option value="3">Quickly</option>
+          </select></label
+        >
+      </details>
+      <button class="reset" id="reset">Reset experiment</button>
+      <div class="aside">
+        I’ve assumed the loss. I can’t yet estimate it from the data on AI financing.
+      </div>
+    </div>
+    <figure>
+      <b>Bank and dealer equity</b>
+      <div class="ui">Starting equity = $100 &nbsp; · &nbsp; Two years in the model</div>
+      <div class="chart" id="equity"><noscript>Enable JavaScript to run the stress test.</noscript></div>
+      <figcaption>
+        <b class="blue" id="key"></b> &nbsp; &nbsp; ┄ ┄ &nbsp; 7% loss for comparison
+      </figcaption>
+      <div id="explain" class="response" aria-live="polite"></div>
+    </figure>
+  </section>
+  <section class="more" style="border: none">
+    <div>
+      <h2>Why can a small difference matter?</h2>
+      <p>
+        In the model, banks sell assets when they lose money. That pushes down the price of what they
+        still own. Investors see prices move and conclude that the assets are riskier than they thought.
+        Prices can fall further, even if nothing else has gone wrong.
+      </p>
+    </div>
+    <div>
+      <h2>What changes in the model</h2>
+      <p>
+        The underlying risk stays the same throughout the experiment. What changes is how risky investors
+        think the assets are. The dashed line uses your assumptions with a 7% loss.
+      </p>
+      <a class="next" href="methods.html#model">Explore the other scenarios</a
+      ><a class="next" href="note.html">Read the mathematics</a>
+    </div>
+  </section>
+</div>
+<script src="model.js"></script>
+<script src="stress-test.js"></script>
