@@ -52,14 +52,25 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #10203a;
-  --muted: #475975;
-  --accent: #204ec2;
-  --line: #c9d1dc;
-  --paper: #fffefa;
-  --tint: #eff4fb;
-  --shadow: #becce0;
-  --decline: #ba2534;
+  color-scheme: light;
+  --ink: #111;
+  --muted: #555;
+  --accent: #333;
+  --line: #d2d2d2;
+  --paper: #fff;
+  --tint: #f5f5f5;
+  --shadow: #c8c8c8;
+  --decline: #bd2028;
+  --surface: #fff;
+  --gray: #828282;
+  --s1-wash: rgba(0, 0, 0, 0.06);
+  --zone: rgba(190, 30, 38, 0.09);
+  --lv0: #e1e1e1;
+  --lv1: #999;
+  --lv2: #eb7777;
+  --lv3: #b50e19;
+  --c2: #666;
+  --c3: #999;
   --body: Newsreader, Georgia, serif;
   --ui: Inter, Arial, sans-serif;
 }
@@ -78,7 +89,8 @@ a {
 }
 a:hover,
 button:hover {
-  color: var(--accent);
+  color: var(--muted);
+  text-decoration: underline;
 }
 button,
 select {
@@ -449,7 +461,7 @@ footer button {
   background: var(--ink);
 }
 .alloc span + span {
-  background: var(--accent);
+  background: var(--muted);
 }
 .alloc.loss span + span {
   background: var(--decline);
@@ -896,67 +908,63 @@ footer span {
     font-size: 18px;
   }
 }
+/* The weekly publisher supplies methods.css. Share its chart colors with the site. */
 :root,
-:root[data-theme] {
+:root[data-theme],
+:root:not([data-theme]) {
   --serif: var(--body);
   --sans: var(--ui);
   --rule: var(--line);
   --rule-strong: var(--shadow);
   --ink-2: var(--muted);
-  --s1: var(--accent);
+  --s1: var(--ink);
   --crit: var(--decline);
-  --zone: rgba(62, 108, 192, 0.13);
-  --zone-edge: var(--accent);
-  --lv0: #b9d0f0;
-  --lv1: #759ee1;
-  --lv2: #315eaf;
-  --lv3: #132d5c;
-  --c1: var(--accent);
-  --c2: #65738a;
-  --c3: #288480;
+  --zone-edge: var(--decline);
+  --c1: var(--ink);
+  accent-color: var(--ink);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #edf2ff;
-  --tint: #16263f;
-  --paper: #0b1424;
-  --muted: #b8c7e1;
-  --line: #374866;
-  --shadow: #445778;
-  --accent: #92b6ff;
-  --decline: #ff8689;
-  --surface: #121e31;
-  --lv0: #344d74;
-  --lv1: #507ac0;
-  --lv2: #87affb;
-  --lv3: #d0e1ff;
+  --ink: #fff;
+  --tint: #191919;
+  --paper: #080808;
+  --muted: #bfbfbf;
+  --line: #404040;
+  --shadow: #525252;
+  --accent: #dedede;
+  --decline: #ff7070;
+  --surface: #141414;
+  --gray: #888;
+  --s1-wash: rgba(255, 255, 255, 0.08);
+  --zone: rgba(255, 90, 90, 0.13);
+  --lv0: #393939;
+  --lv1: #818181;
+  --lv2: #d97474;
+  --lv3: #ff333d;
+  --c2: #aaa;
+  --c3: #707070;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ink: #edf2ff;
-    --tint: #16263f;
-    --paper: #0b1424;
-    --muted: #b8c7e1;
-    --line: #374866;
-    --shadow: #445778;
-    --accent: #92b6ff;
-    --decline: #ff8689;
-    --surface: #121e31;
-    --lv0: #344d74;
-    --lv1: #507ac0;
-    --lv2: #87affb;
-    --lv3: #d0e1ff;
-    --crit: var(--decline);
-    --s1: var(--accent);
-    --ink-2: var(--muted);
-    --rule: var(--line);
-    --rule-strong: var(--shadow);
-    --zone: rgba(62, 108, 192, 0.13);
-    --zone-edge: var(--accent);
-    --c1: var(--accent);
-    --c2: #a5aec1;
-    --c3: #68c4c0;
+    --ink: #fff;
+    --tint: #191919;
+    --paper: #080808;
+    --muted: #bfbfbf;
+    --line: #404040;
+    --shadow: #525252;
+    --accent: #dedede;
+    --decline: #ff7070;
+    --surface: #141414;
+    --gray: #888;
+    --s1-wash: rgba(255, 255, 255, 0.08);
+    --zone: rgba(255, 90, 90, 0.13);
+    --lv0: #393939;
+    --lv1: #818181;
+    --lv2: #d97474;
+    --lv3: #ff333d;
+    --c2: #aaa;
+    --c3: #707070;
   }
 }
 .alloc span {
