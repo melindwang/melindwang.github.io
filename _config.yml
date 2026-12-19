@@ -16,6 +16,7 @@ social:
     - https://github.com/melindwang
     - https://www.linkedin.com/in/melindwang
     - https://melindwang.substack.com/
+    - https://x.com/melindwang
 
 # Google Search Console ownership check: paste the code from the HTML tag method here.
 # webmaster_verifications:
@@ -85,6 +86,7 @@ minima:
   #  - { platform: keybase,        user_url: "https://keybase.io/jekyll" }
     - { platform: linkedin,       user_url: "https://www.linkedin.com/in/melindwang", title: "LinkedIn" }
     - { platform: substack,       user_url: "https://melindwang.substack.com/", title: "Substack" }
+    - { platform: x,              user_url: "https://x.com/melindwang", title: "X" }
   #  - { platform: microdotblog,   user_url: "https://micro.blog/jekyll" }
   #  - { platform: pinterest,      user_url: "https://www.pinterest.com/jekyll" }
   #  - { platform: stackoverflow,  user_url: "https://stackoverflow.com/users/1234567/jekyll" }
